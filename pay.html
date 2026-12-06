@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Pay | Juviru Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="wallet.css?v=20261126g">
+</head>
+<body>
+  <!-- The practice wallet. It stands in for the GCash / Maya app while api/config.php says payments mode = 'demo' (practice).
+       NO real money moves. With mode = 'paymongo' this page is not used (the customer goes to the real app). -->
+  <main class="wallet" id="wallet" data-state="loading">
+    <header class="wallet-top" id="walletTop">
+      <span class="wallet-app" id="walletApp">Wallet</span>
+      <span class="wallet-sub">Pay</span>
+    </header>
+
+    <section class="wallet-card" id="walletReady" hidden>
+      <p class="wallet-to">Pay to</p>
+      <p class="wallet-merchant">Juviru Café</p>
+      <p class="wallet-amount" id="walletAmount"></p>
+      <p class="wallet-order">Order <b id="walletOrder"></b></p>
+      <p class="wallet-error" id="walletError" role="alert"></p>
+      <button type="button" class="wallet-pay" id="walletPay">Pay</button>
+      <a class="wallet-cancel" id="walletCancel" href="index.html">Cancel</a>
+    </section>
+
+    <section class="wallet-card wallet-done" id="walletPaid" hidden>
+      <svg class="wallet-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"></circle><path d="M14 27l8 8 16-16"></path></svg>
+      <h1>Payment successful</h1>
+      <p class="wallet-amount" id="walletPaidAmount"></p>
+      <p class="wallet-order">Order <b id="walletPaidOrder"></b></p>
+      <p class="wallet-note" id="walletBackNote">You can go back to Juviru Café.</p>
+      <a class="wallet-pay wallet-link" id="walletBack" href="index.html">Back to Juviru Café</a>
+    </section>
+
+    <section class="wallet-card wallet-problem" id="walletProblem" hidden>
+      <h1 id="walletProblemTitle">This link doesn't work</h1>
+      <p class="wallet-note" id="walletProblemText"></p>
+      <a class="wallet-pay wallet-link" id="walletProblemBack" href="index.html">Back to Juviru Café</a>
+    </section>
+
+    <p class="wallet-foot">Practice wallet · no real money is charged</p>
+  </main>
+  <script src="wallet.js?v=20261126g"></script>
+</body>
+</html>

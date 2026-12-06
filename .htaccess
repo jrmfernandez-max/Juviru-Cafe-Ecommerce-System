@@ -1,0 +1,7 @@
+# Juviru Café - always re-check pages, scripts and styles with the server (no stale cached copies while you are developing).
+# The browser still gets a quick "304 Not Modified" when a file did not change.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

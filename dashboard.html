@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Juviru Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="login.css?v=20261126g">
+  <link rel="stylesheet" href="staff-extras.css?v=20261126g">
+  <link rel="stylesheet" href="admin-page.css?v=20261126g">
+</head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#pageMain">Skip to content</a>
+
+
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img class="side-logo" src="logo-mark.png" alt="" aria-hidden="true" draggable="false">
+      <span class="brand">CAFÉ<br>JUVIRU</span>
+    </div>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-section="overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-btn" data-section="inventory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/></svg>
+        <span>Inventory</span><span class="badge" id="lowBadge" hidden>0</span>
+      </button>
+      <button class="nav-btn" data-section="ordersHistory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-1.4 14H5.4L4 5Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
+        <span>Orders History</span>
+      </button>
+      <button class="nav-btn" data-section="customers">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>
+        <span>Customers</span>
+      </button>
+      <button class="nav-btn" data-section="reports">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+        <span>Reports</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a class="website-link" href="index.html"><span class="side-link-icon">↗</span> View Website</a>
+    </div>
+  </aside>
+
+  <main class="main-content" id="pageMain" tabindex="-1">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">JUVIRU CAFÉ / ADMIN</p>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-status"><i></i> <span id="lastUpdated">Updated just now</span></span>
+        <button type="button" class="admin-profile" id="profileMenuBtn" aria-label="Account menu">
+          <span class="avatar" id="profileAvatar">A</span>
+          <span class="ap-text"><strong id="profileName"></strong></span>
+          <svg class="ap-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="content-section">
+      <div class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow">YOUR BUSINESS AT A GLANCE</p>
+          <h2 id="greeting">Welcome back.</h2>
+          <p>Here's what's happening at your café today.</p>
+        </div>
+        <div class="welcome-mark" aria-hidden="true">
+          <span class="welcome-mark-caption">JUVIRU CAFÉ</span>
+          <img class="welcome-logo" src="logo-mark.png" alt="" aria-hidden="true" draggable="false">
+          <span class="welcome-mark-caption">EST. 2026</span>
+        </div>
+      </div>
+
+      <div class="overview-heading">
+        <div><p class="eyebrow">PERFORMANCE</p><h2>Store overview</h2></div>
+        <span class="overview-note">All-time activity</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card revenue-card" data-goto="reports" role="button" tabindex="0">
+          <div class="stat-top"><p>Revenue (finished orders)</p><span class="stat-icon">₱</span></div>
+          <h2 id="totalRevenue">₱0</h2>
+          <small>Completed and delivered orders</small>
+        </div>
+        <div class="stat-card orders-card" data-goto="orders" role="button" tabindex="0">
+          <div class="stat-top"><p>Total Orders</p><span class="stat-icon">↗</span></div>
+          <h2 id="totalOrders">0</h2>
+          <small>All recorded orders</small>
+        </div>
+        <div class="stat-card pending-card" data-goto="pending" role="button" tabindex="0">
+          <div class="stat-top"><p>Pending Orders</p><span class="stat-icon">◷</span></div>
+          <h2 id="pendingOrders">0</h2>
+          <small>Waiting for the staff</small>
+        </div>
+        <div class="stat-card out-card" data-goto="out" role="button" tabindex="0">
+          <div class="stat-top"><p>Out for Delivery</p><span class="stat-icon">➜</span></div>
+          <h2 id="outOrders">0</h2>
+          <small>With a courier right now</small>
+        </div>
+        <div class="stat-card couriers-card" data-goto="couriers" role="button" tabindex="0">
+          <div class="stat-top"><p>Couriers</p><span class="stat-icon">⚑</span></div>
+          <h2 id="totalCouriers">0</h2>
+          <small>Riders who can sign in</small>
+        </div>
+        <div class="stat-card products-card" data-goto="products" role="button" tabindex="0">
+          <div class="stat-top"><p>Inventory items</p><span class="stat-icon">◇</span></div>
+          <h2 id="totalProducts">0</h2>
+          <small>Items on the menu</small>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LATEST ACTIVITY</p>
+            <h2>Recent Orders</h2>
+            <p class="panel-subtitle">A quick look at the latest customer orders. The staff page handles the orders themselves.</p>
+          </div>
+          <button class="text-btn" data-section="ordersHistory">Open Orders History →</button>
+        </div>
+        <div id="recentOrders"></div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section id="inventory" class="content-section hidden">
+      <div class="section-intro">
+        <p class="panel-subtitle">Press Edit on an item to change it or its stock.</p>
+      </div>
+
+      <div class="ap-tiles" id="invTiles" aria-label="Stock summary"></div>
+
+      <!-- the form stays hidden until the admin wants to add something -->
+      <div class="ap-add-bar" id="addProductBar">
+        <button type="button" class="primary-btn" id="openProductForm" aria-expanded="false" aria-controls="productPanel">+ Add New Product</button>
+      </div>
+
+      <div class="panel product-create-panel" id="productPanel" hidden>
+        <div class="panel-heading product-panel-heading"><div><p class="eyebrow">NEW ITEM</p><h2>Add New Product</h2><p class="panel-subtitle">It shows on the website menu right away. Prices are whole pesos from 100 to 9,999.</p></div>
+          <button type="button" class="text-btn" id="closeProductForm">✕ Close</button></div>
+        <form id="productForm" class="product-form" novalidate autocomplete="off">
+          <div>
+            <label for="productName">Product Name</label>
+            <input id="productName" required maxlength="60" placeholder="e.g. Iced Americano">
+          </div>
+          <div>
+            <label for="productPrice">Price (₱)</label>
+            <input id="productPrice" type="number" inputmode="numeric" min="100" max="9999" step="1" required placeholder="150">
+            <small class="ap-hint" id="productPriceHint">Whole pesos only, 100 to 9,999.</small>
+          </div>
+          <div>
+            <label for="productCategory">Category</label>
+            <select id="productCategory">
+              <option value="coffee">Coffee</option>
+              <option value="noncoffee">Non-coffee</option>
+              <option value="pastry">Pastries</option>
+              <option value="meal">Meals</option>
+            </select>
+          </div>
+          <div>
+            <label for="productStock">Starting stock</label>
+            <input id="productStock" type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="e.g. 20">
+            <small class="ap-hint">Leave empty if you do not count this item.</small>
+          </div>
+          <div class="field-wide">
+            <label for="productDesc">Short description (optional)</label>
+            <input id="productDesc" maxlength="70" placeholder="Espresso · Milk · Ice">
+          </div>
+          <div>
+            <label for="productImageFile">Product picture (optional)</label>
+            <input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp">
+            <input id="productImage" type="hidden">
+          </div>
+          <div>
+            <label for="productTag">Badge (optional)</label>
+            <input id="productTag" maxlength="20" placeholder="e.g. New, Bestseller">
+          </div>
+          <div class="field-wide image-preview-row">
+            <img id="productPreview" class="thumb big" alt="" hidden>
+            <small id="productPreviewNote">Choose a JPG, PNG or WebP picture (up to 2 MB). Leave it empty to use a plain cup picture.</small>
+          </div>
+          <p class="form-error field-full" id="productError" role="alert"></p>
+          <button class="primary-btn field-full" type="submit">Add Product +</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">STOCK VIEW</p><h2>Products and Stock</h2></div>
+          <button type="button" class="text-btn" id="restoreMenu" title="Put back any of the starting menu items that are missing">↺ Restore starter menu</button>
+        </div>
+        <div class="ap-filters">
+          <div class="ap-wide"><label for="invSearch">Search</label><input id="invSearch" type="search" maxlength="60" placeholder="Name or description"></div>
+          <div><label for="invCategory">Category</label>
+            <select id="invCategory"><option value="all">All categories</option><option value="coffee">Coffee</option><option value="noncoffee">Non-coffee</option><option value="pastry">Pastries</option><option value="meal">Meals</option></select></div>
+          <div><label for="invStatus">Stock status</label>
+            <select id="invStatus">
+              <option value="active">All items</option>
+              <option value="in">In stock</option>
+              <option value="low">Low stock</option>
+              <option value="lowout">Low or out of stock</option>
+              <option value="out">Out of stock</option>
+              <option value="none">Not counted</option>
+            </select></div>
+        </div>
+        <div id="productList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">EVERY MOVEMENT</p><h2>Stock History</h2><p class="panel-subtitle">Stock In (+) and Stock Out (−): by you, and by customer orders and cancellations.</p></div></div>
+        <div class="hf-bar">
+          <input id="logSearch" type="search" maxlength="60" placeholder="Search product, reason or order number" aria-label="Search stock history">
+          <select id="logWhen" aria-label="When"><option value="all">All time</option><option value="custom">Choose dates…</option></select>
+          <select id="logType" aria-label="Type"><option value="">Stock In and Out</option><option value="in">Stock In only</option><option value="out">Stock Out only</option></select>
+        </div>
+        <div class="hf-extra log-custom" hidden><div><label for="logFrom">From date</label><input id="logFrom" type="date"></div></div>
+        <div class="hf-extra log-custom" hidden><div><label for="logTo">To date</label><input id="logTo" type="date"></div></div>
+        <div class="hf-foot">
+          <p class="ap-count" id="logCount" aria-live="polite"></p>
+          <button type="button" class="text-btn" id="logReset" hidden>Clear filters</button>
+        </div>
+        <div id="logList"></div>
+        <div class="ap-more"><button type="button" class="text-btn" id="logMore" hidden>Show older movements</button></div>
+      </div>
+    </section>
+
+    <!-- ORDERS HISTORY -->
+    <section id="ordersHistory" class="content-section hidden">
+      <div class="section-intro">
+        <p class="panel-subtitle">Read-only record. Press an order to see everything about it.</p>
+      </div>
+      <div class="panel">
+        <div class="hf-bar">
+          <input id="ohSearch" type="search" maxlength="60" placeholder="Search order number or customer" aria-label="Search orders">
+          <select id="ohWhen" aria-label="When"><option value="all">All time</option><option value="custom">Choose dates…</option></select>
+          <select id="ohStatus" aria-label="Order status"><option value="">All status</option><option>Pending</option><option>Processing</option><option>Ready</option><option>Out for delivery</option><option>Delivered</option><option>Completed</option><option>Cancelled</option></select>
+          <button type="button" class="hf-btn" id="ohFiltersBtn" aria-expanded="false" aria-controls="ohExtra">Filters</button>
+        </div>
+        <div class="hf-extra" id="ohExtra" hidden>
+          <div><label for="ohType">Order type</label>
+            <select id="ohType"><option value="">All types</option><option>Delivery</option><option>Pick up</option><option>Dine in</option></select></div>
+          <div><label for="ohPayment">Payment</label>
+            <select id="ohPayment"><option value="">Any payment</option><option value="paid">Paid</option><option value="unpaid">Not paid yet</option><option value="refunded">Refunded</option></select></div>
+          <div><label for="ohSort">Sort by</label>
+            <select id="ohSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest total</option><option value="low">Lowest total</option></select></div>
+          <button type="button" class="text-btn" id="ohExport" title="Download the rows shown below as a spreadsheet (CSV)">⬇ Export CSV</button>
+        </div>
+        <div class="hf-extra oh-custom" hidden><div><label for="ohFrom">From date</label><input id="ohFrom" type="date"></div></div>
+        <div class="hf-extra oh-custom" hidden><div><label for="ohTo">To date</label><input id="ohTo" type="date"></div></div>
+        <div class="hf-foot">
+          <p class="ap-count" id="ohCount" aria-live="polite"></p>
+          <button type="button" class="text-btn" id="ohReset" hidden>Clear filters</button>
+        </div>
+        <div id="ohList"></div>
+        <div class="ap-more"><button type="button" class="text-btn" id="ohMore" hidden>Show older orders</button></div>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="customers" class="content-section hidden">
+      <div class="section-intro">
+        <p class="panel-subtitle">See who has an account, what they ordered, and switch an account off or on.</p>
+      </div>
+      <div class="panel">
+        <div class="x-tools"><input id="customerSearch" type="search" placeholder="Search name or email" maxlength="60" aria-label="Search customers"></div>
+        <div id="customerList"></div>
+      </div>
+      <div class="panel" id="customerOrdersPanel" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">ORDER HISTORY</p><h2 id="customerOrdersTitle">Orders</h2></div></div>
+        <div id="customerOrders"></div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="content-section hidden">
+      <div class="section-intro">
+        <p class="panel-subtitle">Counts finished orders only.</p>
+      </div>
+      <div class="panel">
+        <div class="x-tools">
+          <div class="x-seg" id="reportPeriod">
+            <button type="button" data-period="daily" class="active">Daily</button>
+            <button type="button" data-period="weekly">Weekly</button>
+            <button type="button" data-period="monthly">Monthly</button>
+          </div>
+          <button type="button" class="text-btn" id="exportReport">⬇ Export CSV</button>
+        </div>
+        <div id="reportBody"></div>
+      </div>
+    </section>
+
+    <!-- MY PROFILE (opened from the circle at the top right: Settings) -->
+    <section id="profile" class="content-section hidden">
+      <div class="panel pf-card">
+        <div class="pf-head">
+          <span class="avatar pf-avatar" id="pfAvatar" aria-hidden="true">A</span>
+          <div><h3 id="pfName"></h3><p class="pf-role" id="pfRole"></p></div>
+          <button type="button" class="primary-btn" id="pfDone">← Back to Overview</button>
+        </div>
+        <!-- fixed café account: shown, not edited -->
+        <div class="pf-form">
+          <div><label for="pfFullName">Account name</label><input id="pfFullName" readonly aria-describedby="pfLoginHint"></div>
+          <div><label for="pfLogin">Sign in with</label><input id="pfLogin" readonly aria-describedby="pfLoginHint"></div>
+          <small class="pf-hint" id="pfLoginHint">🔒 This is the café's owner account. Its name and sign-in are locked, so the shop's records always point to the same administrator and nobody gets locked out by an accidental edit.</small>
+        </div>
+      </div>
+      <!-- closed until clicked -->
+      <details class="panel pw-panel" id="pwPanel">
+        <summary><span><span class="eyebrow">SECURITY</span><span class="pw-title">Change Password</span></span></summary>
+        <p class="panel-subtitle">Other phones or computers signed in as you will be signed out. This one stays signed in.</p>
+        <form id="passwordForm" class="pf-form" novalidate autocomplete="off">
+          <div><label for="pwCurrent">Current password</label><input id="pwCurrent" type="password" autocomplete="current-password"></div>
+          <div><label for="pwNew">New password</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+          <div><label for="pwNew2">Type the new password again</label><input id="pwNew2" type="password" autocomplete="new-password"></div>
+          <p class="form-error" id="pwError" role="alert"></p>
+          <button class="primary-btn" type="submit">Save new password</button>
+        </form>
+      </details>
+    </section>
+  </main>
+
+  <!-- ORDER DETAILS (read-only) -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="admin-modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <button class="modal-x" id="closeOrderModal" aria-label="Close">×</button>
+    <div id="orderModalBody"></div>
+  </div>
+
+  <!-- FORMS: edit product, stock in/out, reset password -->
+  <div class="admin-modal small" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <button class="modal-x" id="closeEditModal" aria-label="Close">×</button>
+    <div id="editModalBody"></div>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="shared.js?v=20261126g"></script>
+  <script>boot({ require: "admin", scripts: ["admin.js", "admin-extras.js"] });</script>
+</body>
+</html>

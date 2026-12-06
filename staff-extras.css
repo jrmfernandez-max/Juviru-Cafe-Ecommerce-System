@@ -1,0 +1,222 @@
+/* =====================================================================
+   JUVIRU CAFÉ - DASHBOARD + COURIER EXTRAS (loaded after login.css)
+   Only NEW things live here, so login.css stays exactly as you made it.
+     1. skip link + visible keyboard focus
+     2. new dashboard parts: edit window, filters, export, previews
+     3. courier: give-back button
+     4. small screens and printing
+   ===================================================================== */
+
+/* ---------- 1. keyboard ---------- */
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 2147483000;
+  padding: 10px 16px; border-radius: 10px; background: #4B3832; color: #fff; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #9b7656; outline-offset: 2px; border-radius: 6px;
+}
+main:focus { outline: none; }
+[hidden] { display: none !important; }
+
+/* ---------- 2. dashboard ---------- */
+.topbar-right { flex-wrap: wrap; gap: 12px; }
+.toolbar-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.toolbar-tools select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; }
+
+.mini-tag {
+  display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; vertical-align: middle;
+  background: #f4e4c6; color: #6b4128; font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+}
+
+.image-preview-row { display: flex; align-items: center; gap: 14px; }
+.thumb.big { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; }
+.image-preview-row small { color: var(--muted); }
+
+.admin-modal.small { width: min(480px, calc(100% - 28px)); }
+.admin-modal .modal-lede { margin: 4px 0 14px; color: var(--muted); line-height: 1.5; font-size: 14px; }
+.dialog-form { display: grid; gap: 8px; }
+.dialog-form label { font-size: 12px; font-weight: 800; letter-spacing: .4px; color: var(--muted); margin-top: 6px; }
+.dialog-form input, .dialog-form select {
+  width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit;
+}
+.dialog-form .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dialog-form .modal-actions { margin-top: 12px; }
+.form-error { color: #a64b2a; min-height: 1.2em; font-size: 13px; font-weight: 600; }
+
+.cancel-note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #fbe9e4; color: #7a2f17; font-size: 13px; }
+
+.text-btn[disabled], .delete-btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* login page: Caps Lock hint */
+.caps-note { color: #8a5a12; font-size: 12px; font-weight: 700; margin: 6px 0 0; }
+
+/* ---------- 3. courier ---------- */
+.c-btn-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.c-btn.ghost { background: transparent; color: var(--dark); border: 2px solid var(--line); padding: 0 18px; }
+.c-btn.ghost:hover { background: #f3ebdc; }
+.c-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+/* ---------- 4. phones + print ---------- */
+@media (max-width: 700px) {
+  .dialog-form .two-cols { grid-template-columns: 1fr; }
+  .toolbar-tools { width: 100%; }
+  .toolbar-tools input, .toolbar-tools select, .toolbar-tools .text-btn { width: 100%; }
+  .admin-modal { max-height: calc(100vh - 20px); }
+}
+
+@media print {
+  /* "Print slip": only the open order window is printed */
+  body * { visibility: hidden !important; }
+  #orderModal, #orderModal * { visibility: visible !important; }
+  #orderModal { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; max-height: none !important;
+    transform: none !important; box-shadow: none !important; border: 0 !important; opacity: 1 !important; }
+  #orderModal .modal-x, #orderModal .modal-actions, #orderModal .assign-box { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- the Juviru logo is now a picture (logo-mark.png) ---------- */
+.login-logo, .welcome-logo { object-fit: contain; border-radius: 0; user-select: none; }
+/* dark sidebar / courier header: the bean sits on a soft cream badge so its real colours stay readable */
+.side-logo, .c-logo { object-fit: contain; background: #f3e8d7; border-radius: 50%; padding: 9px; box-sizing: border-box; user-select: none; }
+
+/* ---------- logo motion: a gentle sway and lift, nothing loud ---------- */
+@keyframes logoSway {
+  0%, 100% { rotate: -6deg; translate: 0 0; }
+  50%      { rotate: 6deg;  translate: 0 -3px; }
+}
+.login-logo, .side-logo, .c-logo, .welcome-logo { animation: logoSway 4.5s ease-in-out infinite; }
+
+/* ---------- when the customer wants it: a small badge for the courier and the admin ---------- */
+.c-chip.c-when { background: var(--cream); color: var(--dark); cursor: default; }
+.c-chip.c-when.later { background: #fff3d6; color: #5b3f12; box-shadow: inset 0 0 0 1px #f0d9a6; }       /* a set time stands out from ASAP */
+.c-chip.c-when.priority { background: #f6dcd3; color: #7a2f17; }                                          /* older "Priority" orders */
+.c-chip.c-when:hover { background: inherit; }
+.when-tag { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--muted, #77746c); }
+.when-tag.later { color: #8a5a0b; }
+.when-tag.priority { color: #a64b2a; }
+
+/* Order history inside the admin order details window */
+.order-history-admin { margin-top: 14px; }
+.order-history-admin ul { list-style: none; margin: 6px 0 0; padding: 0; font-size: .85rem; }
+.order-history-admin li { padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+
+/* ===== E-J extras: courier tabs/profile, customers, reports, activity, stock ===== */
+.c-avail { display: inline-flex; gap: 10px; align-items: center; margin-top: 10px; font-size: .9rem; font-weight: 600; cursor: pointer; position: relative; }
+/* the real checkbox stays (for keyboards and screen readers) but is hidden; .c-switch is what you see */
+.c-avail .c-switch-input { position: absolute; opacity: 0; width: 44px; height: 24px; margin: 0; cursor: pointer; }
+.c-switch { flex: none; width: 44px; height: 24px; border-radius: 999px; background: #c9bdb6; position: relative; transition: background .2s; }
+.c-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.c-switch-input:checked + .c-switch { background: #4f8a4b; }
+.c-switch-input:checked + .c-switch::after { transform: translateX(20px); }
+.c-switch-input:focus-visible + .c-switch { outline: 2px solid #b9803d; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .c-switch, .c-switch::after { transition: none; } }
+.c-tools { margin: 0 0 12px; }
+.c-tools input, .c-profile input { width: 100%; padding: 10px 12px; border: 1px solid rgba(0,0,0,.18); border-radius: 10px; font: inherit; box-sizing: border-box; }
+.c-profile { display: grid; gap: 12px; }
+.c-profile label { display: block; margin: 10px 0 4px; font-size: .85rem; font-weight: 600; }
+.c-profile .c-btn { margin-top: 12px; }
+.c-sub-title { margin: 16px 0 8px; font-size: .95rem; }
+.c-alert.unread { border-left: 4px solid #b9803d; }
+.c-card.failed { border-left: 4px solid #b3412e; }
+.c-stats { flex-wrap: wrap; }
+.x-tools { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.x-tools input[type=search] { flex: 1; min-width: 200px; max-width: 360px; padding: 10px 12px; border: 1px solid rgba(0,0,0,.18); border-radius: 10px; font: inherit; }
+.x-seg { display: inline-flex; border: 1px solid rgba(0,0,0,.18); border-radius: 10px; overflow: hidden; }
+.x-seg button { padding: 8px 16px; border: 0; background: transparent; cursor: pointer; font: inherit; }
+.x-seg button.active { background: #4B3832; color: #fff; }
+.x-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.x-tiles div { background: rgba(75,56,50,.06); border-radius: 12px; padding: 14px; }
+.x-tiles b { display: block; font-size: 1.35rem; }
+.x-tiles span { font-size: .8rem; opacity: .75; }
+.x-h { margin: 22px 0 8px; font-size: 1rem; }
+.x-bar { display: block; width: 120px; height: 8px; background: rgba(0,0,0,.08); border-radius: 6px; overflow: hidden; }
+.x-bar i { display: block; height: 100%; background: #b9803d; }
+.x-reviews, .x-activity, .x-log ul { list-style: none; margin: 0; padding: 0; }
+.x-reviews li, .x-activity li, .x-log li { padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+.x-reviews p { margin: 4px 0 0; }
+.x-activity li { display: flex; justify-content: space-between; gap: 14px; }
+.x-activity li.unread { font-weight: 600; }
+.x-activity time, .x-reviews small, .x-log small { opacity: .65; white-space: nowrap; }
+.x-stock { font-weight: 600; }
+.x-stock.low { color: #a8661a; }
+.x-stock.out { color: #b3412e; }
+.x-muted { opacity: .55; }
+.x-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.x-log { margin-top: 18px; max-height: 180px; overflow: auto; font-size: .85rem; }
+
+/* ===== Product picture chooser (Add / Edit product): matches the café's buttons ===== */
+input[type="file"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px dashed rgba(75,56,50,.35); border-radius: 12px; background: rgba(75,56,50,.04); font: inherit; font-size: .88rem; color: #6b5a52; cursor: pointer; transition: border-color .2s, background .2s; }
+input[type="file"]:hover { border-color: #b9803d; background: rgba(185,128,61,.08); }
+input[type="file"]:focus-visible { outline: 2px solid #b9803d; outline-offset: 2px; }
+input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 16px; border: 0; border-radius: 999px; background: #4B3832; color: #fff; font: inherit; font-weight: 600; font-size: .85rem; cursor: pointer; transition: background .2s; }
+input[type="file"]:hover::file-selector-button { background: #6a4f45; }
+.thumb.big#editImagePreview, #productPreview { margin-top: 8px; }
+
+/* ===== ROUND 10: the account circle is a menu button (Settings / Log out), and the Profile page it opens =====
+   Used by the admin dashboard and the staff page (the courier page has its own circle in courier-page.css). */
+button.admin-profile {
+  appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 10px;
+  margin: 0; padding: 4px 12px 4px 4px; border: 1px solid transparent; border-radius: 999px; background: transparent;
+  font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background .15s, border-color .15s;
+}
+button.admin-profile:hover, button.admin-profile[aria-expanded="true"] { background: #f7efe1; border-color: #e6d6ba; }
+button.admin-profile:focus-visible { outline: 2px solid #6f4e37; outline-offset: 2px; }
+button.admin-profile .ap-text { display: block; min-width: 0; }
+button.admin-profile .ap-text strong, button.admin-profile .ap-text small { display: block; white-space: nowrap; }
+button.admin-profile .ap-caret { width: 14px; height: 14px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; transition: transform .15s; }
+button.admin-profile[aria-expanded="true"] .ap-caret { transform: rotate(180deg); }
+@media (max-width: 640px) { button.admin-profile .ap-text, button.admin-profile .ap-caret { display: none; } button.admin-profile { padding: 3px; } }
+
+.pf-card { display: grid; gap: 20px; }
+.pf-head { display: flex; align-items: center; gap: 16px; }
+.dashboard-page .pf-avatar { width: 64px; height: 64px; font-size: 26px; flex: 0 0 auto; }
+.pf-head h3 { margin: 0; font-size: 20px; line-height: 1.25; color: #3f302a; }
+.pf-role { margin: 4px 0 0; font-size: 13px; color: #8a7a6e; }
+.pf-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; }
+.pf-list > div { padding: 12px 14px; border: 1px solid #efe4d0; border-radius: 12px; background: #fffdf7; min-width: 0; }
+.pf-list dt { margin: 0 0 4px; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #94775e; }
+.pf-list dd { margin: 0; font-size: 14px; font-weight: 600; color: #3f302a; overflow-wrap: anywhere; }
+.pf-form { display: grid; gap: 14px; max-width: 420px; }
+.pf-form label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #5b4a3f; }
+.pf-form input { width: 100%; min-height: 44px; padding: 0 14px; border: 1.5px solid #dccdb2; border-radius: 12px; background: #fff; font: inherit; color: #3f302a; }
+.pf-form input:focus { outline: 2px solid #6f4e37; outline-offset: 1px; border-color: #6f4e37; }
+.pf-form .form-error { min-height: 1.2em; margin: 0; }
+.pf-form .primary-btn { justify-self: start; }
+
+/* ---------- settings: details form ---------- */
+.pf-hint { display: block; margin-top: 5px; font-size: 12px; color: #8a7a6e; }
+.pf-form input[readonly] { background: #f5efe4; color: #6a5a4e; cursor: default; }
+
+/* ---------- Change password: a closed row until clicked (admin and staff settings) ---------- */
+.pw-panel > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; }
+.pw-panel > summary::-webkit-details-marker { display: none; }
+.pw-panel > summary::after { content: "›"; font-size: 28px; line-height: 1; transition: transform .2s; }
+.pw-panel[open] > summary::after { transform: rotate(90deg); }
+.pw-panel > summary:focus-visible { outline: 2px solid var(--brown, #6f4e37); outline-offset: 4px; border-radius: 8px; }
+.pw-panel .eyebrow, .pw-panel .pw-title { display: block; }
+.pw-panel .pw-title { margin-top: 2px; font-size: 18px; font-weight: 800; }
+.pw-panel > .panel-subtitle { margin: 10px 0 18px; }
+
+/* Settings of the café accounts: a clear button under the locked details */
+#pfDone { justify-self: start; min-height: 48px; margin-top: 6px; padding: 0 26px; font-size: 14px; }
+
+/* ---------- Settings buttons (staff + admin): on the right, normal size ---------- */
+.pf-form { max-width: none; }
+.pf-form > div, .pf-form > small, .pf-form > .form-error { max-width: 420px; }
+.pf-form .primary-btn, .pf-form #pfDone { justify-self: end; width: auto; min-height: 40px; height: 40px; margin-top: 4px; padding: 0 20px; border-radius: 10px; font-size: 13px; }
+/* dialog buttons sit on the right too */
+.modal-actions { justify-content: flex-end; }
+
+/* small, at the top right of the account card */
+.pf-head #pfDone { align-self: flex-start; justify-self: auto; margin: 0 0 0 auto; width: auto; height: 32px; min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 11.5px; }
+.pf-form .primary-btn { height: 34px; min-height: 34px; padding: 0 14px; border-radius: 8px; font-size: 12px; }
+
+/* an "add" entry sits under its page in the sidebar */
+.dashboard-page .nav-btn.nav-sub { padding-left: 34px; font-size: 12px; opacity: .85; }
+.dashboard-page .nav-btn.nav-sub:hover, .dashboard-page .nav-btn.nav-sub:focus-visible { opacity: 1; }
+@media (max-width: 900px) { .dashboard-page .nav-btn.nav-sub { padding-left: 14px; } }

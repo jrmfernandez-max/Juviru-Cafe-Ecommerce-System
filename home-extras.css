@@ -1,0 +1,586 @@
+/* =====================================================================
+   JUVIRU CAFÉ - HOMEPAGE EXTRAS (loaded after style.css)
+   Only NEW things live here, so style.css stays exactly as you made it.
+     1. skip link, no-JS note, focus rings (keyboard users)
+     2. restored old-homepage pieces: announcement bar, progress line
+     3. product cards: the real "open" button, realistic photos
+     4. bag notices, order buttons (cancel / order again), empty states
+     5. respect "reduce motion"
+   ===================================================================== */
+
+/* ---------- 1. keyboard + no-JS ---------- */
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 2147483000;
+  padding: 10px 16px; border-radius: 10px; background: #1d1a15; color: #fff; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+.noscript-note {
+  margin: 0; padding: 14px 18px; background: #fff3d6; color: #5b3f12; text-align: center; font-weight: 600;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #b9722f;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+main:focus { outline: none; }
+
+/* ---------- 2. restored: announcement bar ---------- */
+.announcement {
+  height: auto; min-height: 32px; padding: 6px 14px; text-align: center; line-height: 1.35;
+  gap: 8px; text-transform: uppercase;
+}
+.announcement::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5fd08a; flex: none;
+  box-shadow: 0 0 0 3px rgba(95, 208, 138, .25);
+}
+.announcement.closed::before { background: #e8a33d; box-shadow: 0 0 0 3px rgba(232, 163, 61, .25); }
+.announcement.closed { background: #4a3328; }
+@media (max-width: 700px) { .announcement { font-size: 10px; letter-spacing: 1.2px; } }
+
+/* the progress line must sit above the sticky header */
+.scroll-bar { z-index: 2147482000; }
+
+/* ---------- 3. product cards ---------- */
+.product-card, .promo { position: relative; }
+
+/* A real <button> stretched over the whole card (replaces role="button" on a box that holds another button). */
+.card-hit {
+  position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+  background: transparent; border: 0; border-radius: inherit; cursor: pointer;
+}
+.product-card .add-button,
+.promo .btn,
+.promo .promo-foot button { position: relative; z-index: 3; }
+
+/* a photo (not a transparent cut-out) fills its frame instead of floating inside it */
+img.is-photo { object-fit: cover !important; padding: 0 !important; }
+
+.product-image img, .promo-img img { background: transparent; }
+
+/* ---------- 4. bag + orders ---------- */
+.bag-notice {
+  margin: 0 0 12px; padding: 12px 14px; border-radius: 12px;
+  background: #fff3d6; color: #5b3f12; border: 1px solid #f0d9a6; font-size: 13px; line-height: 1.45;
+}
+.bag-notice p + p { margin-top: 4px; }
+.bag-notice .link-btn { margin-top: 6px; }
+
+.order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.order-actions .ghost-btn { padding: 9px 14px; font-size: 12px; }
+.order-actions .order-cancel.armed { background: #a64b2a; border-color: #a64b2a; color: #fff; }
+
+.menu-empty strong { font-size: 1.1em; }
+.menu-empty .ghost-btn { display: inline-block; margin-top: 12px; text-decoration: none; }
+
+[hidden] { display: none !important; }
+
+/* ---------- checkout drawer: numbered sections, address form, map pin ---------- */
+/* (the drawer keeps its size; only what is inside changed. The numbers come from a CSS counter, so a hidden
+   section - "Delivery details" on Pick up, "When" on Dine in - never leaves a gap in 1, 2, 3...) */
+.checkout-body { counter-reset: co; }
+.co-section { margin-top: 26px; }
+.signed-as + .co-section { margin-top: 22px; }
+.co-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+.co-num {
+    flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--ink); color: #fff; font-size: 12px; font-weight: 800;
+}
+.co-num::before { counter-increment: co; content: counter(co); }
+.co-section .field { margin-top: 14px; }
+.co-heading + .field, .co-heading + .choices { margin-top: 0; }
+
+/* text boxes look like the phone box (style.css only styled type="tel") */
+.drawer-view input[type="text"] {
+    width: 100%; padding: 12px; background: transparent; border: 1px solid var(--line);
+    font-size: 13px; font-weight: 600; outline: none; transition: border-color .3s; border-radius: 0;
+}
+.drawer-view input[type="text"]:focus { border-color: var(--brown); }
+.drawer-view input[readonly] { background: rgba(121, 84, 61, .06); color: var(--muted); cursor: default; }
+.co-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
+@media (max-width: 340px) { .co-grid { grid-template-columns: 1fr; } }
+
+/* "Use my current location" */
+.loc-btn {
+    width: 100%; margin-top: 16px; padding: 13px 14px; display: flex; align-items: center; justify-content: center; gap: 9px;
+    border: 1.5px solid var(--brown); background: rgba(121, 84, 61, .07); color: var(--brown);
+    font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; border-radius: 0;
+    transition: background .2s, color .2s;
+}
+.loc-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.loc-btn:hover:not(:disabled) { background: var(--brown); color: #fff; }
+.loc-btn:disabled { opacity: .65; cursor: progress; }
+.loc-status { margin: 8px 0 0; font-size: 11px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+.loc-status:empty { display: none; }
+.loc-status.is-ok { color: #2f6b3f; }
+.loc-status.is-error { color: #a64b2a; }
+.loc-hint { margin: 8px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); }
+
+/* the map (Leaflet). "isolation" keeps its own high z-index layers from floating above the drawer's header */
+.co-map { position: relative; isolation: isolate; z-index: 0; height: 220px; margin-top: 14px; border: 1px solid var(--line); background: #ece6da; }
+.co-map .leaflet-control-attribution { font-size: 10px; }
+.pin-icon { background: none; border: 0; }
+.pin-icon svg { display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .28)); }
+
+/* the progress steps stay above the form while it scrolls under them */
+.steps { position: relative; z-index: 2; background: var(--paper); padding-bottom: 4px; }
+
+/* ---------- 5. reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cover, .loader { display: none !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Hero: the realistic photos are taller than the old drawings (beans + leaf at the bottom of some cut-outs),
+   so the picture is a little smaller and the tagline sits below it instead of on top of it. */
+@media (min-width: 861px) {
+  .hv-product { --pw: min(calc(var(--sh) * .76), 52%); }
+  .hv-tag { top: 88%; }
+}
+
+/* ---------- the Juviru logo is now a picture (logo.png / logo-mark.png), not an SVG seal ---------- */
+.logo-mark, .visit-logo-mark { display: block; object-fit: contain; border-radius: 0; user-select: none; }
+.visit-logo-mark { filter: none; }
+/* the footer is dark, so the bean sits on a soft cream badge to keep its real colours readable */
+.footer .logo-mark { background: #f3e8d7; border-radius: 50%; padding: 12px; box-sizing: border-box; }
+.cover-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.hv-badge b { background: none; }                         /* the hero badge shows the bean logo instead of a "J" */
+.hv-badge b img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ---------- logo motion: a gentle sway and lift, nothing loud ---------- */
+/* (uses the separate "rotate" / "translate" properties, so the old hover spin on the header logo still works) */
+@keyframes logoSway {
+    0%, 100% { rotate: -6deg; translate: 0 0; }
+    50%      { rotate: 6deg;  translate: 0 -3px; }
+}
+@keyframes logoSwaySoft {
+    0%, 100% { rotate: -2.5deg; }
+    50%      { rotate: 2.5deg; }
+}
+.logo-mark { animation: logoSway 4.5s ease-in-out infinite; }
+.visit-logo-mark { animation: heroFloat 7s ease-in-out infinite, logoSwaySoft 7s ease-in-out infinite; }
+
+/* ---------- cancel form (customer must say why) ---------- */
+.cancel-form { display: grid; gap: 8px; margin-top: 14px; padding: 14px; border: 1px solid var(--line); background: #fff; }
+.cancel-form label { font-size: 12px; font-weight: 800; }
+.cancel-form label b { color: #a64b2a; font-weight: 800; }
+.cancel-form select, .cancel-form input {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--line); background: var(--paper, #fffdf7);
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); border-radius: 0;
+}
+.cancel-form select:focus, .cancel-form input:focus { outline: 2px solid var(--brown); outline-offset: 1px; }
+.cancel-form .form-error { min-height: 0; margin: 0; }
+.cancel-form .form-error:empty { display: none; }
+.cancel-form .order-actions { margin-top: 4px; }
+.tracker-cancelled b { font-weight: 800; }
+
+/* ---------- Visit section logo: desktop > tablet > phone, so it never touches the text ---------- */
+/* (the long selector wins over style.css's ".visit-image img { width: 100%; height: 100% }", which made it fill the whole column) */
+.visit .visit-image.visit-logo .visit-logo-mark { width: min(380px, 80%); height: auto; object-fit: contain; }
+@media (max-width: 1000px) {
+    .visit .visit-image.visit-logo { height: auto; padding: 12px 0 8px; }
+    .visit .visit-image.visit-logo .visit-logo-mark { width: min(290px, 62%); }
+}
+@media (max-width: 700px) {
+    .visit .visit-image.visit-logo { height: auto; padding: 8px 0 14px; }
+    .visit .visit-image.visit-logo .visit-logo-mark { width: min(200px, 54%); }
+}
+
+/* ---------- Cashless: pay first, then the receipt ---------- */
+.pay-stage { text-align: center; padding: 4px 2px 0; }
+.pay-amount-label { margin: 6px 0 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #6f6256); }
+.pay-amount { margin: 2px 0 6px; font-size: 40px; font-weight: 800; color: var(--dark, #3d2a1c); }
+.pay-order { margin: 0 0 4px; font-size: 14px; }
+.pay-note { margin: 0 0 18px; font-size: 13px; color: var(--muted, #6f6256); }
+.pay-step { text-align: left; margin-bottom: 14px; }
+.pay-q { margin: 0 0 10px; font-size: 16px; }
+.pay-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pay-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; border: 1.5px solid var(--line, #e6d9c3); border-radius: 12px; background: #fff; color: var(--dark, #3d2a1c); font: inherit; text-align: left; cursor: pointer; transition: background .15s, border-color .15s; }
+.pay-tile b { font-size: 16px; }
+.pay-tile small { font-size: 12px; opacity: .7; }
+.pay-tile:hover { border-color: var(--dark, #3d2a1c); }
+.pay-tile.selected { background: var(--dark, #4a2f1f); border-color: var(--dark, #4a2f1f); color: #fff; }
+.pay-tile:focus-visible { outline: 3px solid #c9a24b; outline-offset: 2px; }
+.pay-qr { display: flex; justify-content: center; margin: 16px 0 6px; }
+.pay-qr svg { border: 1px solid var(--line, #e6d9c3); border-radius: 12px; max-width: 100%; height: auto; }
+.pay-qr-hint { margin: 6px 0 10px; font-size: 13px; color: var(--muted, #6f6256); line-height: 1.45; text-align: center; }
+#payCard .pay-qr-hint { text-align: left; }
+.pay-stage .field { margin-bottom: 10px; }
+.pay-stage .checkout-btn { margin-top: 8px; }
+.pay-back { margin-top: 10px; }
+
+.receipt { margin: 20px 0 10px; padding: 20px 18px; background: #fff; border: 1px dashed #cdbba0; border-radius: 12px; text-align: left; font-size: 14px; }
+.receipt-head { display: grid; justify-items: center; gap: 2px; margin-bottom: 12px; }
+.receipt-head b { font-size: 18px; letter-spacing: .08em; }
+.receipt-head span { font-size: 13px; color: var(--muted, #6f6256); }
+.receipt-paid { margin-top: 6px; font-style: normal; font-weight: 800; letter-spacing: .12em; color: #2f7d4f; border: 2px solid #2f7d4f; border-radius: 6px; padding: 2px 12px; }
+.receipt-rows { margin: 0; padding: 10px 0; border-top: 1px dashed #cdbba0; display: grid; gap: 6px; }
+.receipt-rows div { display: flex; justify-content: space-between; gap: 14px; }
+.receipt-rows dt { color: var(--muted, #6f6256); }
+.receipt-rows dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.receipt-items, .receipt-totals { list-style: none; margin: 0; padding: 10px 0; border-top: 1px dashed #cdbba0; display: grid; gap: 6px; }
+.receipt-items li, .receipt-totals li { display: flex; justify-content: space-between; gap: 14px; }
+.receipt-totals li.big { font-size: 17px; font-weight: 800; }
+.receipt-foot { margin: 6px 0 0; text-align: center; font-size: 12.5px; color: var(--muted, #6f6256); }
+.receipt-save { width: 100%; margin: 6px 0 8px; }
+.order-unpaid { margin: 4px 0 0; font-weight: 700; color: #a64b2a; }
+.order-pay { margin-right: 8px; }
+
+/* ---- paying: waiting for the payment (no "I've paid" button) ---- */
+.pay-wait { margin-top: 14px; text-align: center; }
+.pay-qr img { border: 1px solid var(--line, #e6d9c3); border-radius: 12px; max-width: 100%; height: auto; background: #fff; }
+.pay-open { display: block; text-align: center; text-decoration: none; margin: 14px 0 8px; }
+.pay-waiting { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 2px; font-size: 14px; font-weight: 600; color: var(--ink, #292720); }
+.pay-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid var(--line, #ddd5c5); border-top-color: var(--brown, #6a4330); animation: payspin .9s linear infinite; flex: 0 0 auto; }
+@keyframes payspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pay-spinner { animation-duration: 3s; } }
+.pay-tip { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff7e0; border: 1px solid #ecd9a0; color: #5b4a12; font-size: 12.5px; line-height: 1.45; text-align: left; }
+
+/* ---------- CHECKOUT: compact (smaller type and spacing, so much less scrolling) ---------- */
+/* Only overrides here: style.css is left as it is. The drawer is a little wider on a computer so City / Province / Country fit in one row. */
+.cart-drawer { padding: 22px 26px 18px; }
+@media (min-width: 521px) { .cart-drawer { width: min(500px, 100%); } }
+@media (max-width: 520px) { .cart-drawer { padding: 16px 16px 14px; } }
+.cart-drawer .drawer-heading { padding-bottom: 12px; }
+.cart-drawer .drawer-heading h2 { font-size: 28px; line-height: 1.15; margin-top: 4px; }
+.cart-drawer .back-btn { margin-bottom: 4px; }
+.cart-drawer .back-btn:not([hidden]) ~ .eyebrow { display: none; }        /* "ALMOST THERE" is only decoration: gone while the Back link shows */
+.cart-drawer .steps { margin-top: 10px; }
+.cart-drawer .steps li { padding-top: 6px; }
+.cart-drawer .checkout-body { padding: 12px 2px 8px; }
+.cart-drawer .signed-as { padding: 8px 12px; }
+.cart-drawer .signed-as #checkoutAs { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cart-drawer .co-section { margin-top: 16px; }
+.cart-drawer .signed-as + .co-section { margin-top: 14px; }
+.cart-drawer .co-heading { gap: 8px; margin-bottom: 8px; font-size: 13px; }
+.cart-drawer .co-num { width: 20px; height: 20px; font-size: 11px; }
+.cart-drawer .field { gap: 5px; margin-top: 12px; }
+.cart-drawer .co-section .field { margin-top: 10px; }
+.cart-drawer .co-heading + .field, .cart-drawer .co-heading + .choices { margin-top: 0; }
+.cart-drawer .field-label { font-size: 11px; }
+.cart-drawer .choices { gap: 8px; }
+.cart-drawer .choice span { padding: 9px 11px; font-size: 12.5px; }
+.cart-drawer .choices-3 .choice span { padding: 9px; }
+.cart-drawer .choice small { margin-top: 1px; }
+.cart-drawer input[type="text"], .cart-drawer input[type="tel"], .cart-drawer input[type="password"],
+.cart-drawer select, .cart-drawer textarea { padding: 9px 11px; font-size: 13px; }
+.cart-drawer .loc-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.cart-drawer .loc-btn { flex: none; width: auto; margin: 0; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+.cart-drawer .loc-status { flex: 1; min-width: 0; margin: 0; font-size: 10.5px; line-height: 1.4; }
+.cart-drawer .loc-status:empty { display: none; }
+@media (max-width: 380px) { .cart-drawer .loc-row { flex-direction: column; align-items: stretch; gap: 6px; } .cart-drawer .loc-btn { justify-content: center; } }
+.cart-drawer .summary { margin-top: 14px; padding-top: 10px; gap: 5px; font-size: 12px; }
+.cart-drawer .sum-row.total { padding-top: 7px; font-size: 14px; }
+.cart-drawer .cart-footer { padding-top: 12px; }
+.cart-drawer .checkout-btn { padding: 13px; }
+.cart-drawer .demo-note { margin-top: 8px; }
+.co-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+@media (max-width: 520px) { .co-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; } .co-grid-3 .field-country { display: none; } }   /* the country never changes: not worth a row on a phone */
+@media (max-width: 340px) { .co-grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .cart-drawer .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cart-drawer .choices.choices-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* two choices stay side by side on a phone (they used to stack) */
+@media (max-width: 340px) { .cart-drawer .choices { grid-template-columns: 1fr; } }
+/* the CVV box (type="password") had no width rule, so it ran past the edge of the drawer */
+.cart-drawer input[type="password"] { width: 100%; box-sizing: border-box; background: transparent; border: 1px solid var(--line); border-radius: 0; font-weight: 600; outline: none; transition: border-color .3s; }
+.cart-drawer input[type="password"]:focus { border-color: var(--brown); }
+
+/* ---------- PAY SCREEN: compact, and the Pay button always in view ---------- */
+/* On a short laptop screen the card form used to run below the fold (Expiry, CVV and Pay were hidden, only "View my orders" showed). */
+.pay-stage { padding-top: 0; }
+.pay-amount-label { margin-top: 0; font-size: 11px; }
+.pay-amount { margin: 0 0 2px; font-size: 32px; }
+.pay-order { margin-bottom: 2px; font-size: 13px; }
+.pay-note { margin-bottom: 10px; font-size: 12px; }
+.pay-q { margin-bottom: 8px; font-size: 14px; }
+.pay-step { margin-bottom: 10px; }
+.pay-tile { padding: 11px 14px; }
+.pay-stage .field { gap: 4px; margin-bottom: 8px; }
+.pay-qr { margin: 10px 0 4px; }
+.pay-qr-hint { margin: 4px 0 8px; font-size: 12.5px; }
+#payConfirmBtn { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -10px 0 0 var(--paper, #fffdf6); }
+/* while the customer is still paying, the two footer buttons sit side by side and take half the height */
+.drawer-view[data-view="done"]:has(#payStage:not([hidden])) .cart-footer { display: flex; gap: 8px; padding-top: 10px; }
+.drawer-view[data-view="done"]:has(#payStage:not([hidden])) .cart-footer .checkout-btn,
+.drawer-view[data-view="done"]:has(#payStage:not([hidden])) .cart-footer .ghost-btn { flex: 1; width: auto; margin: 0; padding: 10px 8px; font-size: 12px; }
+@media (max-height: 700px) { .pay-qr svg, .pay-qr img { width: 150px; height: 150px; } }          /* short screen: a smaller QR still scans, and the text under it stays in view */
+.pay-q-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.pay-q-row .pay-q { margin: 0; }
+.pay-sample { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+
+/* "Can't scan? Pay on this device": a clear second choice under the QR, for customers who can't or don't want to scan */
+.pay-alt { margin-top: 14px; }
+.pay-or { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #6f6256); }
+.pay-or::before, .pay-or::after { content: ""; flex: 1; height: 1px; background: var(--line, #e6d9c3); }
+.pay-alt-btn { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1.5px solid var(--brown, #6a4330); border-radius: 12px; background: rgba(121, 84, 61, .06); color: var(--ink, #292720); text-align: left; text-decoration: none; transition: background .2s, color .2s; }
+.pay-alt-btn:hover { background: var(--brown, #6a4330); color: #fff; }
+.pay-alt-btn:focus-visible { outline: 3px solid #c9a24b; outline-offset: 2px; }
+.pay-alt-btn svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pay-alt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pay-alt-text b { font-size: 14px; font-weight: 800; }
+.pay-alt-text small { font-size: 12px; font-weight: 600; opacity: .75; }
+.pay-alt-arrow { flex: none; font-size: 18px; font-weight: 800; }
+
+/* once the QR is showing, the app choice shrinks to two small tabs, so the QR and the "Pay on this device" button stay in view */
+#payApps:has(#payWait:not([hidden])) .pay-q { display: none; }
+#payApps:has(#payWait:not([hidden])) .pay-tile { flex-direction: row; align-items: center; justify-content: center; padding: 9px 12px; }
+#payApps:has(#payWait:not([hidden])) .pay-tile small { display: none; }
+#payApps .pay-qr svg { width: 176px; height: 176px; }
+@media (max-height: 700px) { #payApps .pay-qr svg { width: 150px; height: 150px; } .pay-or { display: none; } .pay-alt { margin-top: 8px; } }
+
+/* Order history + payment line on the customer's My orders cards */
+.order-payment { margin: 6px 0 0; font-size: .85rem; }
+.order-history { margin: 8px 0 0; font-size: .85rem; }
+.order-history summary { cursor: pointer; font-weight: 600; }
+.order-history ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.order-history li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+.order-history time { opacity: .7; white-space: nowrap; }
+
+/* Updates box, review form */
+.review-form { display: grid; gap: 6px; margin-top: 10px; }
+.review-form select, .review-form input { padding: 9px 10px; border: 1px solid rgba(0,0,0,.2); border-radius: 10px; font: inherit; }
+.order-review { margin: 8px 0 0; font-size: .88rem; }
+
+/* =====================================================================
+   CHECKOUT "WHEN": delivery speeds (vertical cards, fee on the right) and the CLOSED state
+   ===================================================================== */
+.ch-title { display: block; font-weight: inherit; }
+.ch-fee { font-style: normal; font-weight: 800; white-space: nowrap; }
+
+/* Delivery: Priority / Standard / Saver / Order for later, one card per row like the reference */
+.cart-drawer .choices.choices-list { grid-template-columns: 1fr; gap: 6px; }
+.choices-list .choice span { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.cart-drawer .choices-list .choice span { padding: 8px 12px; }
+.choices-list .choice .ch-title, .choices-list .choice small { grid-column: 1; }
+.choices-list .choice .ch-fee { grid-column: 2; grid-row: 1 / span 2; font-size: 13px; }
+
+/* Unavailable (café closed): greyed out, dashed, can't be ticked */
+.choice.is-off, .choice.is-off input { cursor: not-allowed; }
+.choice.is-off span,
+.choice.is-off:hover span { background: #f1ece2; border: 1px dashed var(--line); color: #6f685c; }
+.choice.is-off small { color: #6f685c; }
+.choice.is-off .ch-fee { text-decoration: line-through; font-weight: 600; }
+
+/* The calm "we're closed" note above Place order (not an error, so not red) */
+.closed-note { margin: 0 0 8px; padding: 8px 10px; background: #fff3d6; box-shadow: inset 0 0 0 1px #f0d9a6; color: #5b3f12; font-size: 12px; font-weight: 600; line-height: 1.4; }
+.closed-note[hidden] { display: none; }
+.checkout-btn:disabled { cursor: not-allowed; }
+/* "Order for later" with no time slots left today: ticked (so the summary stays right) but greyed out like the others */
+.choice.is-off input:checked + span { background: #f1ece2; border: 1px dashed var(--line); color: #6f685c; }
+.choice.is-off input:checked + span small { color: #6f685c; }
+.choice .ch-fee { color: inherit; }                                  /* (a global rule made the price brown: unreadable on the dark ticked card) */
+.choice input:checked + span .ch-fee { color: #fff; }
+.choice.is-off input:checked + span .ch-fee { color: #6f685c; }
+
+/* =====================================================================
+   ROUND 9 (customer side): GCash / Maya tiles, the "confirming" screen, the thank-you screen,
+   the redesigned delivery options and the Place-order progress bar.
+   (colours only: no official logos are reproduced)
+   ===================================================================== */
+
+/* ---- GCash = blue + white, Maya = black + green ---- */
+.pay-tile { flex-direction: row; align-items: center; gap: 12px; }
+.pay-tile-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.pay-mark { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font: 800 18px/1 var(--sans, Arial, sans-serif); letter-spacing: -.02em; }
+
+.pay-tile.pay-gcash { border-color: #0b63f6; background: #fff; color: #0b3fa8; }
+.pay-tile.pay-gcash .pay-mark { background: #0b63f6; color: #fff; }
+.pay-tile.pay-gcash small { color: #3b5fa8; opacity: 1; }
+.pay-tile.pay-gcash:hover { background: #eef4ff; border-color: #0b63f6; }
+.pay-tile.pay-gcash.selected { background: #0b63f6; border-color: #0b63f6; color: #fff; }
+.pay-tile.pay-gcash.selected .pay-mark { background: #fff; color: #0b63f6; }
+.pay-tile.pay-gcash.selected small { color: #dce8ff; }
+
+.pay-tile.pay-maya { border-color: #111; background: #fff; color: #111; }
+.pay-tile.pay-maya .pay-mark { background: #111; color: #2fe08a; text-transform: lowercase; }
+.pay-tile.pay-maya small { color: #4b4b4b; opacity: 1; }
+.pay-tile.pay-maya:hover { background: #f1fbf5; border-color: #0f9d58; }
+.pay-tile.pay-maya.selected { background: #111; border-color: #111; color: #fff; }
+.pay-tile.pay-maya.selected .pay-mark { background: #2fe08a; color: #111; }
+.pay-tile.pay-maya.selected small { color: #bdf5d6; }
+
+/* once the QR shows, the two app tabs get small: keep the brand colour, hide the mark */
+#payApps:has(#payWait:not([hidden])) .pay-tile .pay-mark { width: 24px; height: 24px; border-radius: 7px; font-size: 13px; }
+
+/* the "Can't scan the QR code?" button takes the brand colour of the app picked */
+#payApps[data-app="gcash"] .pay-alt-btn { border-color: #0b63f6; background: #eef4ff; color: #0b3fa8; }
+#payApps[data-app="gcash"] .pay-alt-btn:hover { background: #0b63f6; color: #fff; }
+#payApps[data-app="maya"] .pay-alt-btn { border-color: #111; background: #f1fbf5; color: #111; }
+#payApps[data-app="maya"] .pay-alt-btn:hover { background: #111; color: #2fe08a; }
+.pay-popup-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: #7a4a00; background: #fff3d6; padding: 8px 10px; border-radius: 8px; line-height: 1.4; }
+.pay-popup-note[hidden] { display: none; }
+
+/* ---- the "confirming your payment" screen (about 2-3 s, with a progress bar) ---- */
+.pay-overlay, .thanks-overlay { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; background: rgba(41, 39, 32, .72); backdrop-filter: blur(3px); }
+.pay-overlay[hidden], .thanks-overlay[hidden] { display: none; }
+.pay-overlay-card { width: min(380px, 100%); padding: 30px 26px 24px; border-radius: 18px; background: #fff; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+.pay-overlay-card h2 { margin: 16px 0 6px; font-size: 20px; font-weight: 800; color: var(--ink, #292720); }
+.pay-overlay-card p { margin: 0 0 18px; font-size: 14px; line-height: 1.45; color: var(--muted, #58534a); }
+.pay-overlay-card small { display: block; margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--muted, #58534a); font-variant-numeric: tabular-nums; }
+.pay-spinner-big { display: block; width: 46px; height: 46px; margin: 0 auto; border: 4px solid #e6d9c3; border-top-color: var(--brown, #6a4330); border-radius: 50%; animation: pay-spin .8s linear infinite; }
+@keyframes pay-spin { to { transform: rotate(360deg); } }
+.pay-progress { height: 8px; border-radius: 999px; background: #eee5d3; overflow: hidden; }
+.pay-progress > i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #79543d, #c9a24b); transition: width .12s linear; }
+
+/* ---- the thank-you screen: centred, big, PAID ---- */
+.thanks-card { width: min(460px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 36px 28px 26px; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 28px 70px rgba(0, 0, 0, .4); animation: thanks-in .35s ease-out; }
+@keyframes thanks-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.thanks-check { width: 84px; height: 84px; margin: 0 auto 14px; display: block; }
+.thanks-check circle { fill: #e8f6ec; stroke: #1f9d55; stroke-width: 2; }
+.thanks-check path { fill: none; stroke: #1f9d55; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: thanks-tick .5s .25s ease-out forwards; }
+@keyframes thanks-tick { to { stroke-dashoffset: 0; } }
+.thanks-card h1 { margin: 0 0 10px; font-family: var(--sans, Arial, sans-serif); font-size: clamp(24px, 6.5vw, 32px); font-weight: 800; line-height: 1.15; letter-spacing: .01em; color: var(--ink, #292720); }
+.thanks-card p { margin: 0 auto 16px; max-width: 34ch; font-size: 15px; line-height: 1.5; color: var(--muted, #58534a); }
+.thanks-paid { display: inline-block; margin: 0 0 12px; padding: 6px 22px; border-radius: 999px; background: #1f9d55; color: #fff; font-size: 15px; font-weight: 800; letter-spacing: .18em; }
+.thanks-card .thanks-meta { margin: 0 auto 20px; font-size: 13px; font-weight: 700; color: var(--ink, #292720); }
+.thanks-actions { display: grid; gap: 8px; }
+.thanks-actions .checkout-btn, .thanks-actions .ghost-btn { width: 100%; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .pay-spinner-big { animation-duration: 2s; } .thanks-card, .thanks-check path { animation: none; stroke-dashoffset: 0; } }
+
+/* ---- Place order: a thin progress bar inside the button while the order is being sent ---- */
+.checkout-btn.is-busy { position: relative; overflow: hidden; cursor: progress; }
+.checkout-btn .btn-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #c9a24b; transition: width .25s ease-out; }
+
+/* ---- Delivery options, redesigned: icon cards for the order type, radio rows for the speed/payment ---- */
+.choice span { border-radius: 12px; }
+.choices-3 .choice span { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 11px; text-align: center; }
+.choice-ico { width: 24px; height: 24px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.choices-3 .choice small { margin-top: 0; }
+.choice input:checked + span { box-shadow: 0 0 0 2px var(--ink, #292720) inset; }
+.choice.is-off input:checked + span { box-shadow: none; }
+
+/* speed rows (Delivery) get a radio dot and a fee pill */
+.choices-list .choice span { position: relative; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 12px; min-height: 52px; padding: 10px 12px; }
+.choices-list .choice span::before { content: ""; grid-column: 1; grid-row: 1 / span 2; width: 18px; height: 18px; border: 2px solid #b9ad97; border-radius: 50%; background: #fff; }
+.choices-list .choice input:checked + span::before { border-color: #fff; background: radial-gradient(circle, #fff 0 4px, transparent 5px); }
+.choices-list .choice .ch-title, .choices-list .choice small { grid-column: 2; }
+.choices-list .choice .ch-fee { grid-column: 3; grid-row: 1 / span 2; padding: 3px 9px; border-radius: 999px; background: #f1ebde; color: var(--ink, #292720); font-size: 12px; }
+.choices-list .choice input:checked + span .ch-fee { background: rgba(255, 255, 255, .18); color: #fff; }
+.choices-list .choice.is-off span::before { border-style: dashed; border-color: #b9ad97; background: transparent; box-shadow: none; }
+.choices-list .choice.is-off .ch-fee { background: transparent; }
+.cart-drawer .choices-list .choice span { padding: 9px 12px; }
+
+/* easier to tap on a phone */
+@media (max-width: 520px) { .choice span { min-height: 48px; } .choices-3 .choice span { min-height: 78px; } }
+
+/* ---- what the customer is told at each step + the live delivery map (order cards and the "done" view) ---- */
+.order-banner { margin: 10px 0 2px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.4; background: #f3ede1; color: #4b3832; }
+.order-banner b, .order-banner strong { font-weight: 800; }
+.order-banner small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; opacity: .8; }
+.order-banner.is-processing { background: #e7edf8; color: #2f4a80; }
+.order-banner.is-ready { background: #f7efdc; color: #6d5214; }
+.order-banner.is-out { background: #e1f3ea; color: #1d6b43; }
+.order-banner.is-delivered { display: grid; gap: 2px; justify-items: center; text-align: center; padding: 14px 12px; background: #1f9d55; color: #fff; }
+.order-banner.is-delivered strong { font-size: 18px; letter-spacing: .08em; }
+.order-banner.is-delivered span { font-size: 13px; font-weight: 700; }
+.order-banner.is-delivered small { margin: 0; opacity: .9; }
+.order-map-slot { margin: 12px 0 4px; }
+.order-map { min-height: 60px; }
+.order-map .jt-map { height: 240px; }
+
+/* ===== ROUND 10: the account circle in the header (My orders / Settings / Log out) and the Settings view ===== */
+.account-btn.has-avatar { display: inline-flex; align-items: center; gap: 8px; padding-left: 6px; }
+.account-btn .acct-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; background: var(--brown); color: #fff; font-size: 12px; font-weight: 800; transition: background .25s, color .25s; }
+.account-btn:hover .acct-dot { background: #fff; color: var(--ink); }
+.account-btn .acct-caret { width: 12px; height: 12px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.account-btn[aria-expanded="true"] .acct-caret { transform: rotate(180deg); }
+.account-btn:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .header .account-btn.has-avatar { max-width: none; padding: 4px; }
+  .header .account-btn.has-avatar .acct-name, .header .account-btn.has-avatar .acct-caret { display: none; }
+  .header .account-btn.has-avatar .acct-dot { width: 30px; height: 30px; font-size: 13px; }
+}
+
+.set-profile { display: flex; align-items: center; gap: 14px; margin: 14px 0 18px; }
+.set-avatar { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; background: var(--brown); color: #fff; font-size: 22px; font-weight: 800; }
+.set-profile strong { display: block; font-size: 18px; line-height: 1.25; }
+.set-profile p { margin: 2px 0 0; font-size: 13px; color: #7a7468; }
+.set-facts { display: grid; gap: 10px; margin: 0 0 24px; }
+.set-facts > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.set-facts dt { margin: 0 0 3px; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a7a6e; }
+.set-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.set-note { margin: 0 0 12px; font-size: 13px; color: #7a7468; }
+.set-form { display: grid; gap: 8px; }
+.set-form label { font-size: 12px; font-weight: 700; }
+.set-form input { min-height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font: inherit; color: var(--ink); }
+.set-form input:focus { outline: 2px solid var(--brown); outline-offset: 1px; border-color: var(--brown); }
+.set-form .form-error { margin: 2px 0 4px; font-size: 12px; font-weight: 700; color: #bd3636; }
+.set-form .form-error:empty { display: none; }
+.set-form .ghost-btn { justify-self: start; margin-top: 4px; }
+.set-back { margin-top: 22px; padding: 8px 0; border: 0; background: none; color: var(--brown); font: 700 13px/1.2 inherit; font-family: inherit; text-decoration: underline; cursor: pointer; }
+
+/* settings: the email is read-only */
+.set-form input[readonly] { background: #f5efe4; color: #6a5a4e; cursor: default; }
+.set-details { margin-bottom: 26px; }
+
+/* ---------- Settings > Change password: a closed row until the customer clicks it ---------- */
+.set-pw { border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+.set-pw summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; list-style: none; }
+.set-pw summary::-webkit-details-marker { display: none; }
+.set-pw summary::after { content: "›"; font-size: 24px; line-height: 1; transition: transform .2s; }
+.set-pw[open] summary::after { transform: rotate(90deg); }
+.set-pw summary:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+.set-pw > .set-note, .set-pw > .set-form { margin-left: 16px; margin-right: 16px; }
+.set-pw > .set-form { margin-top: 0; margin-bottom: 16px; }
+
+/* ---------- full screen: My orders, Settings and Your Bag (Profile is full screen from shared.js) ---------- */
+.cart-drawer { width: 100%; padding-left: max(16px, calc((100% - 720px) / 2)); padding-right: max(16px, calc((100% - 720px) / 2)); }
+#accountModal { top: 0; left: 0; width: 100%; height: 100%; height: 100dvh; max-height: none; border-radius: 0; transform: translateY(24px); padding: 64px max(18px, calc((100% - 720px) / 2)) 40px; }
+#accountModal.open { transform: none; }
+#accountModal .modal-close { position: fixed; top: 14px; right: 18px; width: 44px; height: 44px; }
+#accountModal .modal-close { border-radius: 50%; background: var(--paper); z-index: 2; }
+.cart-drawer .empty-cart .ghost-btn { display: block; margin-left: auto; margin-right: auto; }   /* stays under the message on the wide screen */
+
+/* My orders: pick when */
+.when-pick { display: grid; gap: 6px; margin: 4px 0 14px; }
+.when-pick label { font-size: 12px; font-weight: 800; }
+.when-pick select { width: 100%; min-height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.when-pick[hidden] { display: none; }
+
+.when-pick .jv-when { width: 100%; }
+
+/* ---------- one scroll per screen ---------- */
+#myOrders { max-height: none; overflow: visible; padding-right: 0; }          /* My orders scrolls with the page */
+.order-more { margin: 8px 0; }
+.order-more > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--brown); font-size: 13px; font-weight: 800; cursor: pointer; list-style: none; }
+.order-more > summary::-webkit-details-marker { display: none; }
+.order-more > summary::after { content: "›"; font-size: 20px; line-height: 1; transition: transform .2s; }
+.order-more[open] > summary::after { transform: rotate(90deg); }
+/* the bag: the side space belongs to each part, so a scrollbar sits at the edge of the screen, not in the middle */
+.cart-drawer { --gutter: max(16px, calc((100vw - 720px) / 2)); padding-left: 0; padding-right: 0; }
+.cart-drawer .drawer-heading, .cart-drawer .steps, .cart-drawer .cart-items, .cart-drawer .checkout-body, .cart-drawer .done-body, .cart-drawer .cart-footer { padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* ---------- order details in My orders ---------- */
+.order-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 16px; margin: 12px 0; padding: 12px; border-radius: 12px; background: rgba(121, 84, 61, .06); }
+.order-facts > div { min-width: 0; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.order-facts > div.wide { grid-column: 1 / -1; }
+.order-facts span { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.order-money { margin: 8px 0; font-size: 13px; }
+.order-money .item-line { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.order-money .item-line small { color: var(--muted); }
+.order-money .item-line.total { border-bottom: 0; font-size: 15px; font-weight: 800; }
+.order-card > .order-total { display: none; }                      /* the total is already in the details */
+.order-card:has(> details.order-more:not([open])) > .order-total { display: block; }
+
+/* ---------- Settings: the Save buttons are solid, so they are easy to see ---------- */
+#accountModal .set-form button[type="submit"] { justify-self: stretch; min-height: 50px; margin-top: 8px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 800; cursor: pointer; transition: background .2s, border-color .2s; }
+#accountModal .set-form button[type="submit"]:hover { border-color: var(--brown); background: var(--brown); color: #fff; }
+#accountModal .set-form button[type="submit"]:focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; }
+#accountModal .set-form button[type="submit"]:disabled { opacity: .55; cursor: default; }
+
+/* the profile picture in Settings: bigger, and always a true circle */
+.set-avatar { position: relative; width: 104px; height: 104px; aspect-ratio: 1; overflow: hidden; font-size: 38px; }
+
+/* ---------- Settings buttons (customer): on the right, normal size ---------- */
+#accountModal .set-form button[type="submit"] { justify-self: end; min-height: 40px; margin-top: 4px; padding: 0 20px; font-size: 13px; }
+#accountModal .set-back { display: block; margin: 18px 0 0 auto; min-height: 40px; padding: 0 20px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; }
+#accountModal #photoBox.jv-photo { text-align: right; }
+#accountModal #photoBox.jv-photo small { text-align: right; }
+#accountModal .set-form button[type="submit"] { width: auto; min-width: 0; }
+
+/* small buttons, at the top right */
+.set-top, .set-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.set-head { align-items: center; margin-bottom: 4px; }
+.set-head .orders-heading { margin: 0; }
+#accountModal .set-form button[type="submit"], #accountModal .set-back { display: inline-block; justify-self: end; width: auto; height: 32px; min-height: 32px; margin: 0; padding: 0 14px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+#accountModal #photoBox.jv-photo label.jv-photo-btn { min-height: 32px; padding: 0 12px; font-size: 12px; }

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in | Juviru Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="login.css?v=20261126g">
+  <link rel="stylesheet" href="staff-extras.css?v=20261126g">
+</head>
+<body class="login-page">
+
+
+  <div class="login-card" id="loginCard">
+    <a href="index.html" class="back-link">← Back to website</a>
+
+    <div class="login-brand">
+      <img class="login-logo" src="logo-mark.png" alt="" aria-hidden="true" draggable="false">
+      <div class="brand">JUVIRU CAFÉ</div>
+    </div>
+
+    <p class="eyebrow">ONE SIGN IN FOR EVERYONE</p>
+    <h1 id="loginTitle">Welcome back.</h1>
+    <p class="muted" id="loginLede">Sign in to order, manage the café or deliver.</p>
+
+
+    <!-- shown only when someone is already signed in on this tab -->
+    <div class="session-banner" id="sessionBanner" hidden>
+      <p>Signed in as <strong id="sessionName"></strong> <span id="sessionRole"></span></p>
+      <div class="session-actions">
+        <a class="link-btn" id="sessionContinue" href="index.html">Continue →</a>
+        <button type="button" class="link-btn" id="sessionSignOut">Sign out</button>
+      </div>
+    </div>
+
+    <div class="auth-tabs" id="authTabs" data-active="signin" role="tablist">
+      <button type="button" role="tab" id="tabSignin" data-tab="signin" class="active" aria-selected="true" aria-controls="loginForm">Sign in</button>
+      <button type="button" role="tab" id="tabSignup" data-tab="signup" aria-selected="false" aria-controls="signupForm" tabindex="-1">Create account</button>
+      <span class="tab-ink" aria-hidden="true"></span>
+    </div>
+
+    <!-- SIGN IN: customers (email), staff and couriers (username) -->
+    <!-- onsubmit="return false": if the script ever fails to load, the browser must NOT send the password in the address bar -->
+    <form id="loginForm" role="tabpanel" aria-labelledby="tabSignin" novalidate onsubmit="return false">
+      <label for="username">Email or username</label>
+      <input id="username" type="text" placeholder="you@example.com or username" autocomplete="username"
+             autocapitalize="none" autocorrect="off" spellcheck="false" required>
+
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+        <button type="button" class="toggle-pass" data-toggle-pass="password" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+
+      <p id="capsNote" class="caps-note" hidden>Caps Lock is on.</p>
+      <p id="loginError" class="error" role="alert"></p>
+      <button type="submit" class="primary-btn">Sign In</button>
+    </form>
+
+    <!-- CREATE ACCOUNT: customers only (the admin creates courier accounts) -->
+    <form id="signupForm" role="tabpanel" aria-labelledby="tabSignup" novalidate hidden onsubmit="return false">
+      <label for="signupName">Your name</label>
+      <input id="signupName" type="text" placeholder="Your name" autocomplete="name" required>
+
+      <label for="signupEmail">Email address</label>
+      <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email"
+             autocapitalize="none" spellcheck="false" required>
+
+      <label for="signupPassword">Password</label>
+      <div class="password-wrap">
+        <input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+        <button type="button" class="toggle-pass" data-toggle-pass="signupPassword" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+
+      <label for="signupPassword2">Type the password again</label>
+      <div class="password-wrap">
+        <input id="signupPassword2" type="password" placeholder="Repeat password" autocomplete="new-password" minlength="8" required>
+        <button type="button" class="toggle-pass" data-toggle-pass="signupPassword2" aria-label="Show repeated password" aria-pressed="false">Show</button>
+      </div>
+
+      <p id="signupError" class="error" role="alert"></p>
+      <button type="submit" class="primary-btn">Create account</button>
+    </form>
+
+    <p class="login-note">Juviru Café · Your account is saved securely on the café's server.</p>
+  </div>
+
+  <script src="shared.js?v=20261126g"></script>
+  <script>boot({ data: false, scripts: ["auth.js"] });</script>
+</body>
+</html>

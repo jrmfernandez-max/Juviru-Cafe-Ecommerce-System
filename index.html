@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juviru Café | A Place to Stay</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="theme-color" content="#F5E6CA">
+  <meta name="description" content="Juviru Café - coffee, comfort, and moments worth keeping.">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=20261126g">
+  <link rel="stylesheet" href="home-extras.css?v=20261126g">
+</head>
+<body class="loading">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="noscript-note">Juviru Café needs JavaScript to show the menu and take orders. Please turn it on and reload.</p></noscript>
+
+  <!-- RESTORED (old homepage): thin reading-progress line at the very top, filled by script.js -->
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+  <!-- logo + coffee bean artwork (used by header, footer, loader and the scroll beans) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="beanGrad" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#8a5a3e"/>
+        <stop offset=".6" stop-color="#4b2e20"/>
+        <stop offset="1" stop-color="#2a170e"/>
+      </radialGradient>
+      <symbol id="bean" viewBox="0 0 100 130">
+        <ellipse cx="50" cy="65" rx="40" ry="60" fill="url(#beanGrad)"/>
+        <ellipse cx="36" cy="38" rx="9" ry="18" fill="#fff" opacity=".13" transform="rotate(20 36 38)"/>
+        <path d="M50 8C28 42 72 88 50 122" fill="none" stroke="#f3eadb" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+      </symbol>
+      <symbol id="big-bean" viewBox="0 0 200 200">
+        <ellipse cx="100" cy="100" rx="66" ry="92" transform="rotate(0 100 100)" fill="#6F4E37"/>
+        <ellipse cx="100" cy="100" rx="66" ry="92" fill="none" stroke="#4B3832" stroke-width="4" opacity=".5"/>
+        <path d="M100 12C80 55 120 145 100 188" stroke="#4B3832" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+
+  <!-- OPENING LOADER -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader-cup" viewBox="28 24 42 52" aria-hidden="true">
+      <g class="steam" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M41.5 40c-3-4 3-6 0-10"/><path d="M48.5 40c-3-4 3-6 0-10"/><path d="M55.5 40c-3-4 3-6 0-10"/></g>
+      <path d="M34 44h28v10a14 14 0 0 1-28 0z" fill="currentColor"/>
+      <path d="M62 48h3.5a6 6 0 0 1 0 12H61" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 72h32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <g transform="translate(48 55) rotate(32)"><ellipse rx="4.3" ry="7" fill="var(--sand)"/><path d="M0-6.4C-3 -2.4 3 2.4 0 6.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+
+    <div class="botanicals" id="botanicals" aria-hidden="true"></div>
+  
+
+
+  <!-- RESTORED (old homepage): announcement bar. script.js fills it from the server (open/closed, hours, delivery fee). -->
+  <div class="announcement" id="announcement" role="status" aria-live="polite">
+    <span id="announcementText">Fresh coffee · Silang, Cavite</span>
+  </div>
+
+  <header class="header" id="siteHeader">
+    <a href="#" class="logo" aria-label="Juviru Café">
+      <img class="logo-mark" src="logo-mark.png" alt="" aria-hidden="true" draggable="false">
+      <span class="logo-text"><small>CAFÉ</small><b>Juviru</b></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navigation">☰</button>
+
+    <nav id="navigation" aria-label="Main">
+      <a href="#story">Our Story</a>
+      <a href="#bestsellers">Best Sellers</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="accountButton" class="account-btn">Sign in</button>
+      <button id="cartButton" class="cart-btn" aria-label="Open your bag">
+        Bag <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- COVER: first screen. Dark espresso scene: real coffee beans drift in around a gold emblem and the name.
+       The beans are built by script.js; the name fades in with the emblem (--lt is set by script.js). -->
+  <section class="cover" id="cover" aria-label="Juviru Café">
+    <div class="cover-beans" id="coverBeans" aria-hidden="true"></div>
+    <div class="cover-stage">
+      <div class="cover-logo" id="coverLogo">
+        <img src="logo.png" alt="Juviru Café" draggable="false">
+      </div>
+      <div class="cover-title">
+        <span class="cover-est">Est. 2026 · Silang, Cavite</span>
+        <strong class="cover-name">Juviru Café</strong>
+        <span class="cover-rule" aria-hidden="true"><i></i></span>
+        <em class="cover-tag">A place to stay.</em>
+      </div>
+    </div>
+    <button class="cover-cue" id="coverCue" type="button" aria-label="Enter"><i></i></button>
+  </section>
+
+
+  <main id="main" tabindex="-1">
+
+    <!-- HERO: one drink at a time, giant light title behind the glass (slides are built by script.js from the product list) -->
+    <section class="hv" id="hero" aria-roledescription="carousel" aria-label="Featured drinks at Juviru Café">
+      <h1 class="sr-only">Juviru Café, Silang, Cavite</h1>
+      <span class="hv-mark" aria-hidden="true">JUVIRU CAFÉ · SILANG, CAVITE</span>
+      <div class="hv-stage" id="hvStage" aria-live="off"></div>
+      <div class="hv-controls">
+        <button type="button" class="hv-arrow" id="hvPrev" aria-label="Previous drink">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="hv-dots" id="hvDots" role="tablist" aria-label="Choose a drink"></div>
+        <button type="button" class="hv-arrow" id="hvNext" aria-label="Next drink">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STATS: three rings with facts about the café -->
+    <section class="sx" aria-label="Juviru Café at a glance">
+      <div class="sx-grid">
+        <div class="sx-item" data-reveal>
+          <div class="sx-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sx-track" cx="60" cy="60" r="56"/><circle class="sx-arc" cx="60" cy="60" r="56" pathLength="100" style="--arc:100"/></svg>
+            <strong id="sxDays" data-count="7">7</strong></div>
+          <p>Days open<br>every week</p>
+        </div>
+        <div class="sx-item" data-reveal>
+          <div class="sx-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sx-track" cx="60" cy="60" r="56"/><circle class="sx-arc" id="sxHoursArc" cx="60" cy="60" r="56" pathLength="100" style="--arc:54"/></svg>
+            <strong id="sxHours" data-count="13">13</strong></div>
+          <p>Hours open daily<br><span data-hours-short>8 AM to 9 PM</span></p>
+        </div>
+        <div class="sx-item" data-reveal>
+          <div class="sx-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sx-track" cx="60" cy="60" r="56"/><circle class="sx-arc" cx="60" cy="60" r="56" pathLength="100" style="--arc:75"/></svg>
+            <strong id="sxItems" data-count="14">14</strong></div>
+          <p>Drinks and bakes<br>on our menu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY: two rows, text and picture side by side -->
+    <section class="sv" id="story" aria-labelledby="svTitle">
+      <div class="sv-head" data-reveal>
+        <span class="sv-pill">✦ The café</span>
+        <h2 id="svTitle">Good coffee, warm pastries,<br>slow mornings.</h2>
+      </div>
+
+      <article class="sv-row" data-reveal>
+        <div class="sv-copy">
+          <p class="sv-kicker">Where it starts</p>
+          <h3>Our house latte</h3>
+          <p>Espresso, fresh milk and our house blend, poured over ice. Simple, smooth and ours. It is the first thing most people order, and the one we keep coming back to.</p>
+          <a href="#menu" class="sv-link" data-go-filter="coffee" data-goto="#menu">See the coffee <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="sv-art"><i aria-hidden="true"></i><img data-product-img="juviru-latte" src="https://wallpapers.com/images/hd/iced-coffee-with-cinnamon-png-jtj-0wb9hgwdfvoaur7c.png" alt="Juviru Latte" loading="lazy"></div>
+      </article>
+
+      <article class="sv-row sv-flip" data-reveal>
+        <div class="sv-copy">
+          <p class="sv-kicker">Beside every cup</p>
+          <h3>Warm from the oven</h3>
+          <p>Flaky butter croissants and soft cinnamon rolls, baked fresh and ready to sit next to your coffee. Take a breath, stay a while.</p>
+          <a href="#menu" class="sv-link" data-go-filter="pastry" data-goto="#menu">See the pastries <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="sv-art"><i aria-hidden="true"></i><img data-product-img="butter-croissant" src="https://wallpapers.com/images/hd/fresh-baked-croissant-isolated-igbh9ub8l2errl20.png" alt="Butter Croissant" loading="lazy"></div>
+      </article>
+    </section>
+
+    <!-- BEST SELLERS (cards are built by script.js from the shared product list) -->
+    <section class="promos-wrap section-padding" id="bestsellers">
+      <div class="menu-heading" data-reveal>
+        <div>
+          <div class="section-label">BEST SELLERS</div>
+          <h2>Most loved at <em>Juviru.</em></h2>
+        </div>
+        <a href="#menu" class="text-link">See full menu <span>→</span></a>
+      </div>
+      <div class="promos" id="featuredGrid"></div>
+    </section>
+
+    <!-- FUEL YOUR DAY: one row per part of the menu -->
+    <section class="fd" aria-labelledby="fdTitle">
+      <div class="fd-head" data-reveal>
+        <h2 id="fdTitle">Fuel Your Day</h2>
+        <p>Whatever kind of day it is, there is something on the menu for it.</p>
+      </div>
+
+      <article class="fd-row" data-reveal>
+        <div class="fd-disc"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="fd-ring" cx="100" cy="100" r="96"/><path class="fd-arc" d="M100 4 A96 96 0 0 1 196 100"/></svg>
+          <img data-product-img="cold-brew" src="https://wallpapers.com/images/hd/iced-espresso-coffee-png-25-v9oexs8cl4efm7rp.png" alt="Brown Sugar Cold Brew" loading="lazy"></div>
+        <div class="fd-copy">
+          <span class="fd-no">01 · Coffee</span>
+          <h3>Start with something strong.</h3>
+          <p>Lattes and cold brew made with our house blend. Pick one for the morning rush or the slow afternoon.</p>
+          <a href="#menu" class="fd-btn" data-go-filter="coffee" data-goto="#menu">Explore coffee</a>
+        </div>
+      </article>
+
+      <article class="fd-row fd-flip" data-reveal>
+        <div class="fd-disc"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="fd-ring" cx="100" cy="100" r="96"/><path class="fd-arc" d="M100 4 A96 96 0 0 1 196 100"/></svg>
+          <img data-product-img="matcha-cloud" src="https://wallpapers.com/images/hd/matcha-latte-art-top-view-oxjlfh8j8gm5xfv6-2.png" alt="Matcha Cloud" loading="lazy"></div>
+        <div class="fd-copy">
+          <span class="fd-no">02 · Non-coffee</span>
+          <h3>Something fresh and light.</h3>
+          <p>Matcha Cloud and Strawberry Milk, served cold, for the days you would rather skip the coffee.</p>
+          <a href="#menu" class="fd-btn" data-go-filter="noncoffee" data-goto="#menu">Explore non-coffee</a>
+        </div>
+      </article>
+
+      <article class="fd-row" data-reveal>
+        <div class="fd-disc"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="fd-ring" cx="100" cy="100" r="96"/><path class="fd-arc" d="M100 4 A96 96 0 0 1 196 100"/></svg>
+          <img data-product-img="cinnamon-roll" src="https://wallpapers.com/images/hd/freshly-baked-cinnamon-roll-png-06122024-fw7suckqiorpznww.png" alt="Cinnamon Roll" loading="lazy"></div>
+        <div class="fd-copy">
+          <span class="fd-no">03 · Pastries</span>
+          <h3>Something warm on the side.</h3>
+          <p>Butter croissants and cinnamon rolls, freshly baked, made to go with whatever is in your cup.</p>
+          <a href="#menu" class="fd-btn" data-go-filter="pastry" data-goto="#menu">Explore pastries</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- MENU (cards are built by script.js from the shared product list) -->
+    <section class="menu-section section-padding" id="menu">
+
+      <div class="menu-heading" data-reveal>
+        <div>
+          <div class="section-label">OUR MENU</div>
+          <h2>Something good for <em>every mood.</em></h2>
+        </div>
+        <p>Tap any item to see more,<br>or press + to add it to your bag.</p>
+      </div>
+
+      <div class="menu-toolbar" data-reveal>
+        <div class="filters" id="filterList"></div>
+
+        <div class="menu-tools">
+          <label class="menu-search">
+            <input type="search" id="menuSearch" placeholder="Search the menu" aria-label="Search the menu" autocomplete="off">
+          </label>
+          <span class="menu-count"><b id="menuCount">0</b> ITEMS</span>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section" data-reveal="zoom">
+      <span>✳ &nbsp; A LITTLE REMINDER</span>
+      <blockquote>“Life happens.<br>Coffee <em>helps.</em>”</blockquote>
+      <span>TAKE A BREATH. STAY A WHILE.</span>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit section-padding" id="visit">
+
+      <div class="visit-image visit-logo" data-reveal="left">
+        <img class="visit-logo-mark" src="logo.png" alt="Juviru Café logo" draggable="false">
+      </div>
+
+      <div class="visit-content" data-reveal="right">
+        <div class="section-label">FIND YOUR WAY HERE</div>
+        <h2>Your table is <em>waiting.</em></h2>
+        <p>
+          Whether it's your morning routine or an afternoon escape,
+          there's always room for you at Juviru Café.
+        </p>
+
+        <div class="visit-details">
+          <div>
+            <span>LOCATION</span>
+            <strong>Silang, Cavite, Philippines</strong>
+          </div>
+          <div>
+            <span>OPENING HOURS</span>
+            <strong>Monday – Sunday · <span data-hours-short>8 AM – 9 PM</span></strong>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=Silang+Cavite" target="_blank" rel="noopener" class="btn btn-solid">Get directions ↗</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" data-reveal>
+    <div class="footer-top">
+      <a href="#" class="logo" aria-label="Juviru Café">
+        <img class="logo-mark" src="logo-mark.png" alt="" aria-hidden="true" draggable="false">
+        <span class="logo-text"><small>CAFÉ</small><b>Juviru</b></span>
+      </a>
+
+      <div class="footer-cols">
+        <div>
+          <h4>Explore</h4>
+          <a href="#story">Our Story</a>
+          <a href="#bestsellers">Best Sellers</a>
+          <a href="#menu">Menu</a>
+          <a href="#visit">Visit Us</a>
+        </div>
+        <div>
+          <h4>Find us</h4>
+          <p>Silang, Cavite, Philippines</p>
+          <p>Monday – Sunday<br><span data-hours-short>8 AM – 9 PM</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 JUVIRU CAFÉ</span>
+      <a href="#siteHeader">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" data-close></div>
+
+  <!-- BAG / CHECKOUT DRAWER (3 steps: Bag → Details → Done) -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true">
+
+    <div class="drawer-heading">
+      <div>
+        <button class="back-btn" id="backToBag" hidden>← Back to bag</button>
+        <span class="eyebrow" id="drawerEyebrow">YOUR LITTLE COLLECTION</span>
+        <h2 data-title="bag">Your Bag <em id="bagCount">(0)</em></h2>
+        <h2 data-title="checkout" hidden>Checkout</h2>
+        <h2 data-title="done" hidden>Order placed</h2>
+      </div>
+      <button class="close-btn" data-close aria-label="Close">×</button>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li>Bag</li>
+      <li>Details</li>
+      <li>Done</li>
+    </ol>
+
+    <div class="drawer-views">
+
+      <!-- Step 1: bag -->
+      <section class="drawer-view active" data-view="bag">
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-footer">
+          <div class="subtotal">
+            <span>Subtotal</span>
+            <strong id="subtotal">₱0</strong>
+          </div>
+
+          <button id="checkoutButton" class="checkout-btn">
+            Continue to checkout <span>↗</span>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- Step 2: details -->
+      <section class="drawer-view" data-view="checkout">
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="checkout-body">
+
+            <div class="signed-as">
+              <span id="checkoutAs"></span>
+              <button type="button" class="link-btn" id="switchAccount">Switch</button>
+            </div>
+
+            <!-- the sections are numbered by CSS (.co-num), so the numbers fix themselves when a section is hidden (e.g. Pick up has no "Delivery details") -->
+            <section class="co-section">
+              <h3 class="co-heading"><span class="co-num" aria-hidden="true"></span>How would you like your order?</h3>
+              <div class="choices choices-3" id="typeChoices">
+                <label class="choice">
+                  <input type="radio" name="type" value="Delivery" checked>
+                  <span><svg class="choice-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17H14l2-6h3M12 17l-2-7H6M14 6h3l2 5"/></svg>Delivery<small>To your door</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="type" value="Pick up">
+                  <span><svg class="choice-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Pick up<small>Grab and go</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="type" value="Dine in">
+                  <span><svg class="choice-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z"/><path d="M16 11h2a2 2 0 0 1 0 5h-2M9 4v2M12 4v2"/></svg>Dine in<small>At the café</small></span>
+                </label>
+              </div>
+            </section>
+
+            <!-- only shown for delivery orders -->
+            <section class="co-section delivery-fields" id="deliveryFields">
+              <h3 class="co-heading"><span class="co-num" aria-hidden="true"></span>Delivery details</h3>
+
+              <label class="field">
+                <span class="field-label">Mobile number</span>
+                <input type="tel" name="phone" id="coPhone" placeholder="09XX XXX XXXX" autocomplete="tel" inputmode="tel" maxlength="20">
+              </label>
+
+              <div class="loc-row">
+                <button type="button" class="loc-btn" id="useLocation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                  <span id="useLocationText">Use my current location</span>
+                </button>
+                <p class="loc-status" id="locStatus" role="status" aria-live="polite">Only used to fill in your address and help the rider find you.</p>
+              </div>
+
+              <label class="field">
+                <span class="field-label">Street, barangay</span>
+                <input type="text" name="street" id="coStreet" maxlength="80" placeholder="House no., street, barangay" autocomplete="address-line1">
+              </label>
+              <div class="co-grid co-grid-3">
+                <label class="field">
+                  <span class="field-label">City / municipality</span>
+                  <input type="text" name="city" id="coCity" maxlength="40" placeholder="Silang" autocomplete="address-level2">
+                </label>
+                <label class="field">
+                  <span class="field-label">Province</span>
+                  <input type="text" name="province" id="coProvince" maxlength="30" placeholder="Cavite" autocomplete="address-level1">
+                </label>
+                <label class="field field-country">
+                  <span class="field-label">Country</span>
+                  <input type="text" id="coCountry" value="Philippines" readonly tabindex="-1">
+                </label>
+              </div>
+
+              <!-- the map is built by script.js (Leaflet + OpenStreetMap) only after "Use my current location" -->
+              <div class="co-map" id="coMap" hidden></div>
+              <p class="loc-hint" id="locHint" hidden>Address filled in above. Drag the pin if it is not exactly at your door.</p>
+            </section>
+
+            <section class="co-section" id="whenField">
+              <h3 class="co-heading"><span class="co-num" aria-hidden="true"></span><span id="whenLabel">When do you want it?</span></h3>
+              <!-- script.js rebuilds these two choices from the server's settings, so the page can never disagree with the server -->
+              <div class="choices" id="whenCards" role="radiogroup" aria-labelledby="whenLabel">
+                <label class="choice">
+                  <input type="radio" name="when" value="As soon as possible" checked>
+                  <span>As soon as possible<small data-eta>Arrives in about 45 min</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="when" value="Order for later">
+                  <span>Order for later<small>Pick a time today</small></span>
+                </label>
+              </div>
+
+              <label class="field" id="laterField" hidden>
+                <span class="field-label">Pick a time (today)</span>
+                <select name="schedule" id="coSchedule"></select>
+              </label>
+            </section>
+
+            <section class="co-section">
+              <h3 class="co-heading"><span class="co-num" aria-hidden="true"></span>Payment</h3>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="payment" value="cash" id="payCash" checked>
+                  <span id="payCashLabel">Cash on delivery<small>Pay your rider</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="payment" value="cashless">
+                  <span>Cashless<small>No cash needed</small></span>
+                </label>
+              </div>
+            </section>
+
+            <label class="field">
+              <span class="field-label">Notes for the barista (optional)</span>
+              <textarea name="notes" id="coNotes" rows="2" maxlength="160" placeholder="Less ice, extra hot, no sugar…"></textarea>
+            </label>
+
+            <div class="summary" id="checkoutSummary"></div>
+          </div>
+
+          <div class="cart-footer">
+            <p class="closed-note" id="closedNote" role="status" hidden></p>
+            <p class="form-error" id="checkoutError" role="alert"></p>
+            <button type="submit" class="checkout-btn" id="placeOrderBtn">Place order</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Step 3: done -->
+      <section class="drawer-view" data-view="done">
+        <div class="done-body">
+
+          <!-- 1. Cashless and not paid yet: choose how to pay, then QR (or card details), then confirm. No thank-you until it is paid. -->
+          <div class="pay-stage" id="payStage" hidden>
+            <p class="pay-amount-label">Amount to pay</p>
+            <p class="pay-amount" id="payAmount"></p>
+            <p class="pay-order">Order <b id="payOrderNo"></b> · <span id="payOrderMeta"></span></p>
+            <p class="pay-note">Please pay within <span id="payWindow">15</span> minutes or the order is cancelled.</p>
+
+            <div class="pay-step" id="payChoose">
+              <h4 class="pay-q">How would you like to pay?</h4>
+              <div class="pay-tiles">
+                <button type="button" class="pay-tile" data-pay-kind="cashless"><b>Cashless</b><small>GCash or Maya</small></button>
+                <button type="button" class="pay-tile" data-pay-kind="card"><b>Card</b><small>Debit or credit</small></button>
+              </div>
+            </div>
+
+            <div class="pay-step" id="payApps" hidden>
+              <h4 class="pay-q">Choose your app</h4>
+              <div class="pay-tiles">
+                <button type="button" class="pay-tile pay-gcash" data-pay-app="gcash"><span class="pay-mark" aria-hidden="true">G</span><span class="pay-tile-text"><b>GCash</b><small>Scan the QR</small></span></button>
+                <button type="button" class="pay-tile pay-maya" data-pay-app="maya"><span class="pay-mark" aria-hidden="true">m</span><span class="pay-tile-text"><b>Maya</b><small>Scan the QR</small></span></button>
+              </div>
+              <div class="pay-wait" id="payWait" hidden>
+                <div class="pay-qr" id="payQr" hidden></div>
+                <a class="checkout-btn pay-open" id="payOpen" href="#" hidden>Open app</a>
+                <p class="pay-waiting" role="status"><span class="pay-spinner" aria-hidden="true"></span><span id="payWaitText">Getting your payment ready…</span></p>
+                <p class="pay-qr-hint" id="payQrHint"></p>
+                <div class="pay-alt" id="payAlt" hidden>
+                  <p class="pay-or"><span>or</span></p>
+                  <a class="pay-alt-btn" id="payTestLink" href="#" target="juviruPay">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+                    <span class="pay-alt-text"><b>Can't scan the QR code?</b><small id="payAltSub">Continue on this device</small></span>
+                    <span class="pay-alt-arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+                <p class="pay-popup-note" id="payPopupNote" role="alert" hidden>Your browser blocked the new tab. <a id="payPopupLink" href="#" target="_blank" rel="noopener">Tap here to open the payment page</a>, or allow pop-ups for this site and try again.</p>
+                <p class="pay-tip" id="payTip" hidden></p>
+              </div>
+            </div>
+
+            <div class="pay-step" id="payCard" hidden>
+              <div class="pay-q-row">
+                <h4 class="pay-q">Card details</h4>
+                <button type="button" class="link-btn pay-sample" id="cardSample">Use sample card</button>
+              </div>
+              <label class="field"><span class="field-label">Card number (16 digits)</span>
+                <input type="text" id="cardNumber" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="0000 0000 0000 0000"></label>
+              <label class="field"><span class="field-label">Name on card</span>
+                <input type="text" id="cardName" autocomplete="off" maxlength="40" placeholder="JUAN DELA CRUZ"></label>
+              <div class="co-grid">
+                <label class="field"><span class="field-label">Expiry (MM/YY)</span>
+                  <input type="text" id="cardExpiry" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY"></label>
+                <label class="field"><span class="field-label">CVV</span>
+                  <input type="password" data-no-toggle id="cardCvv" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="123"></label>
+              </div>
+            </div>
+
+            <p class="form-error" id="payError" role="alert"></p>
+            <button type="button" class="checkout-btn" id="payConfirmBtn" hidden>Pay</button>
+            <button type="button" class="link-btn pay-back" id="payBack" hidden>← Change payment method</button>
+          </div>
+
+          <!-- 2. Paid (or paying in cash): thank you, tracker and the receipt -->
+          <div class="paid-stage" id="paidStage">
+            <svg class="check" viewBox="0 0 52 52" aria-hidden="true">
+              <circle cx="26" cy="26" r="25"></circle>
+              <path d="M14 27l8 8 16-16"></path>
+            </svg>
+
+            <h3>Thank you, <span id="doneName"></span>.</h3>
+            <p class="done-lede">Your order is in. We're getting started on it.</p>
+
+            <span class="order-number" id="doneNumber"></span>
+            <p class="done-meta" id="doneMeta"></p>
+            <p class="done-meta done-address" id="doneAddress" hidden></p>
+
+            <div id="doneTracker"></div>
+
+            <div class="receipt" id="receipt" hidden></div>
+            <button type="button" class="ghost-btn receipt-save" id="saveReceiptBtn" hidden>Save receipt as image</button>
+
+            <p class="done-hint">This tracker updates by itself when the café changes your order's status.</p>
+          </div>
+        </div>
+
+        <div class="cart-footer">
+          <button class="checkout-btn" id="viewOrdersBtn">View my orders</button>
+          <button class="ghost-btn" data-close data-goto="#menu">Keep browsing</button>
+        </div>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- ACCOUNT MODAL (sign in / create account / my orders) -->
+  <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-label="Your account and orders" aria-hidden="true">
+    <button class="close-btn modal-close" data-close aria-label="Close">×</button>
+
+    <div class="account-view active" data-aview="account">
+      <span class="eyebrow">YOUR ACCOUNT</span>
+      <h2 id="accountName"></h2>
+      <p class="lede" id="accountEmail"></p>
+
+      <h3 class="orders-heading">My orders</h3>
+      <div class="when-pick" id="myOrdersWhenBox" hidden>
+        <label for="myOrdersWhen">When</label>
+        <select id="myOrdersWhen"><option value="all">All time</option></select>
+      </div>
+      <div class="my-orders" id="myOrders"></div>
+    </div>
+
+    <!-- SETTINGS: opened from the circle in the header (My orders / Settings / Log out) -->
+    <div class="account-view" data-aview="settings">
+      <div class="set-top">
+        <div><span class="eyebrow">ACCOUNT</span>
+          <h2>Settings</h2></div>
+        <button type="button" class="set-back" data-aview-go="account">← Back</button>
+      </div>
+      <div class="set-profile">
+        <span class="set-avatar" id="setAvatar" aria-hidden="true">A</span>
+        <div><strong id="setName"></strong><p id="setEmail"></p></div>
+      </div>
+      <div id="photoBox"></div>
+
+      <form id="detailsForm" class="set-form set-details" novalidate autocomplete="off">
+        <div class="set-head">
+          <h3 class="orders-heading">My details</h3>
+          <button class="ghost-btn" type="submit">Save details</button>
+        </div>
+        <label for="setFullName">Full name</label>
+        <input id="setFullName" maxlength="60" autocomplete="name">
+        <label for="setEmailText">Email</label>
+        <input id="setEmailText" readonly aria-describedby="setEmailHint">
+        <p class="set-note" id="setEmailHint">🔒 Your email is your login and keeps your order history together, so it stays the same.</p>
+        <p class="form-error" id="setError" role="alert"></p>
+      </form>
+
+      <!-- closed until the customer wants to change it -->
+      <details class="set-pw" id="setPassword">
+        <summary>Change password</summary>
+        <p class="set-note">Other phones or computers signed in as you will be signed out. This one stays signed in.</p>
+        <form id="passwordForm" class="set-form" novalidate autocomplete="off">
+          <label for="pwCurrent">Current password</label>
+          <input id="pwCurrent" type="password" autocomplete="current-password">
+          <label for="pwNew">New password</label>
+          <input id="pwNew" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+          <label for="pwNew2">Type the new password again</label>
+          <input id="pwNew2" type="password" autocomplete="new-password">
+          <p class="form-error" id="pwError" role="alert"></p>
+          <button class="ghost-btn" type="submit">Save new password</button>
+        </form>
+      </details>
+    </div>
+  </div>
+
+  <!-- PRODUCT QUICK VIEW -->
+  <div class="modal product-modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details" aria-hidden="true"></div>
+
+  <!-- PAYMENT: the short "confirming" screen, then the thank-you screen -->
+  <div class="pay-overlay" id="payLoading" role="alertdialog" aria-modal="true" aria-labelledby="payLoadingTitle" aria-describedby="payLoadingText" hidden>
+    <div class="pay-overlay-card">
+      <span class="pay-spinner pay-spinner-big" aria-hidden="true"></span>
+      <h2 id="payLoadingTitle">Confirming your payment…</h2>
+      <p id="payLoadingText">Please keep this page open. We're checking your payment.</p>
+      <div class="pay-progress" id="payProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Confirming your payment"><i id="payProgressBar"></i></div>
+      <small id="payProgressPct">0%</small>
+    </div>
+  </div>
+
+  <div class="thanks-overlay" id="thankYou" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle" aria-describedby="thankYouText" hidden>
+    <div class="thanks-card">
+      <svg class="thanks-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"></circle><path d="M14 27l8 8 16-16"></path></svg>
+      <h1 id="thankYouTitle">THANK YOU FOR YOUR ORDER!</h1>
+      <p id="thankYouText">Your payment has been successfully received. We appreciate your purchase!</p>
+      <span class="thanks-paid">PAID</span>
+      <p class="thanks-meta" id="thankYouMeta"></p>
+      <div class="thanks-actions">
+        <button type="button" class="checkout-btn" id="thankYouTrack">Track my order</button>
+        <button type="button" class="ghost-btn" id="thankYouClose">Back to the café</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="shared.js?v=20261126g"></script>
+  <script>boot({ ordersFor: ["customer"], scripts: ["qr.js", "tracker.js", "script.js"] });</script>
+</body>
+</html>

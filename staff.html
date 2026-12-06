@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff | Juviru Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="login.css?v=20261126g">
+  <link rel="stylesheet" href="staff-extras.css?v=20261126g">
+  <link rel="stylesheet" href="staff-page.css?v=20261126g">
+</head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#pageMain">Skip to content</a>
+
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img class="side-logo" src="logo-mark.png" alt="" aria-hidden="true" draggable="false">
+      <span class="brand">CAFÉ<br>JUVIRU</span>
+    </div>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-section="orders">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-1.4 14H5.4L4 5Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
+        <span>Orders</span><span class="badge" id="pendingBadge" hidden>0</span>
+      </button>
+      <button class="nav-btn" data-section="couriers">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h4l3-7h3l2 7M13 10l-1.5-3H9"/></svg>
+        <span>Couriers</span>
+      </button>
+      <button type="button" class="nav-btn nav-sub" id="addCourierBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add courier</span>
+      </button>
+    </nav>
+
+  </aside>
+
+  <main class="main-content" id="pageMain" tabindex="-1">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="topEyebrow">JUVIRU CAFÉ / STAFF</p>
+        <h1 id="pageTitle">Orders</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-status"><i></i> <span id="lastUpdated">Live</span></span>
+        <button type="button" class="admin-profile" id="profileMenuBtn" aria-label="Account menu">
+          <span class="avatar" id="profileAvatar">S</span>
+          <span class="ap-text">
+            <strong id="profileName">Staff</strong>
+            <small id="profileRole">Staff</small>
+          </span>
+          <svg class="ap-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ORDERS -->
+    <section id="orders" class="content-section">
+      <div class="panel">
+        <div class="sp-toolbar">
+          <div class="chips" id="orderFilters" role="group" aria-label="Filter orders by status"></div>
+          <div class="sp-tools">
+            <input id="orderSearch" type="search" placeholder="Search number, name, phone, address" maxlength="60" aria-label="Search orders">
+            <select id="orderWhen" aria-label="When the order was placed"><option value="all">All time</option></select>
+            <select id="orderType" aria-label="Order type">
+              <option value="all">All types</option>
+              <option value="Delivery">Delivery</option>
+              <option value="Pick up">Pick up</option>
+              <option value="Dine in">Dine in</option>
+            </select>
+          </div>
+        </div>
+        <div id="orderGrid" class="sp-grid" aria-live="polite"></div>
+        <p class="sp-more" id="orderMore" hidden><button type="button" class="link-btn" id="loadMore">Load older orders</button></p>
+      </div>
+    </section>
+
+    <!-- COURIERS -->
+    <section id="couriers" class="content-section hidden">
+      <div class="section-intro">
+        <p class="panel-subtitle">First to time in gets the first delivery, then goes to the back of the line. Deliveries are given out automatically.</p>
+      </div>
+      <div class="sp-stats" id="courierStats"></div>
+      <div class="panel">
+        <div class="sp-toolbar">
+          <input id="courierSearch" type="search" placeholder="Search name or username" maxlength="40" aria-label="Search couriers">
+        </div>
+        <div id="courierGrid" class="sp-grid sp-couriers"></div>
+      </div>
+    </section>
+    <!-- SETTINGS (opened from the circle at the top right: Settings) -->
+    <section id="profile" class="content-section hidden">
+      <div class="panel pf-card">
+        <div class="pf-head">
+          <span class="avatar pf-avatar" id="pfAvatar" aria-hidden="true">A</span>
+          <div><h3 id="pfName"></h3><p class="pf-role" id="pfRole"></p></div>
+          <button type="button" class="primary-btn" id="pfDone">← Back to Orders</button>
+        </div>
+        <!-- fixed café account: shown, not edited -->
+        <div class="pf-form">
+          <div><label for="pfFullName">Account name</label><input id="pfFullName" readonly aria-describedby="pfLoginHint"></div>
+          <div><label for="pfLogin">Sign in with</label><input id="pfLogin" readonly aria-describedby="pfLoginHint"></div>
+          <small class="pf-hint" id="pfLoginHint">🔒 This is the café's official staff account, shared by whoever is on duty. Its name and sign-in stay the same, so the whole team uses one login and every order stays on record under it.</small>
+        </div>
+      </div>
+      <!-- closed until clicked -->
+      <details class="panel pw-panel" id="pwPanel">
+        <summary><span><span class="eyebrow">SECURITY</span><span class="pw-title">Change Password</span></span></summary>
+        <p class="panel-subtitle">Other phones or computers signed in as you will be signed out. This one stays signed in.</p>
+        <form id="passwordForm" class="pf-form" novalidate autocomplete="off">
+          <div><label for="pwCurrent">Current password</label><input id="pwCurrent" type="password" autocomplete="current-password"></div>
+          <div><label for="pwNew">New password</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+          <div><label for="pwNew2">Type the new password again</label><input id="pwNew2" type="password" autocomplete="new-password"></div>
+          <p class="form-error" id="pwError" role="alert"></p>
+          <button class="primary-btn" type="submit">Save new password</button>
+        </form>
+      </details>
+    </section>
+  </main>
+
+  <!-- ORDER DETAILS / ASSIGN / LIVE MAP / PROOF -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="admin-modal sp-wide" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <button class="modal-x" id="closeOrderModal" aria-label="Close">×</button>
+    <div id="orderModalBody"></div>
+  </div>
+
+  <!-- SMALL FORMS: cancel reason, add courier, reset password, change password, courier profile -->
+  <div class="admin-modal small" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <button class="modal-x" id="closeEditModal" aria-label="Close">×</button>
+    <div id="editModalBody"></div>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="shared.js?v=20261126g"></script>
+  <script src="tracker.js?v=20261126g"></script>
+  <script>boot({ require: ["staff", "admin"], scripts: ["staff.js"] });</script>
+</body>
+</html>

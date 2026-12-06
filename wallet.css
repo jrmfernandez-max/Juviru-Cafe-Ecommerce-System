@@ -1,0 +1,35 @@
+/* Practice wallet page (pay.html). Looks like a small phone payment screen. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --wallet: #1f6fe5; --ink: #1d1a15; --muted: #6b665c; --line: #e4dfd3; }
+body { min-height: 100vh; background: #f3f1ec; font-family: "Plus Jakarta Sans", system-ui, Arial, sans-serif; color: var(--ink); }
+.wallet { max-width: 420px; min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; background: #f3f1ec; }
+/* GCash = blue + white. Maya = black + green. (colours only: the official logos are not used) */
+.wallet[data-app="gcash"] { --wallet: #0b63f6; }
+.wallet[data-app="maya"] { --wallet: #0a7d45; }
+.wallet[data-app="maya"] .wallet-top { background: #0b0b0b; }
+.wallet[data-app="maya"] .wallet-app { color: #2fe08a; text-transform: lowercase; }
+.wallet[data-app="maya"] .wallet-pay { background: #0a7d45; }
+.wallet[data-app="maya"] .wallet-amount { color: #0b0b0b; }
+.wallet[data-app="gcash"] .wallet-amount { color: #0b3fa8; }
+.wallet-top { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 22px 56px; background: var(--wallet); color: #fff; }
+.wallet-app { font-size: 22px; font-weight: 800; letter-spacing: .01em; }
+.wallet-sub { font-size: 13px; opacity: .85; }
+.wallet-card { margin: -34px 16px 0; padding: 26px 22px 22px; background: #fff; border-radius: 18px; box-shadow: 0 10px 30px rgba(40, 30, 10, .12); text-align: center; }
+.wallet-to { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.wallet-merchant { margin-top: 2px; font-size: 20px; font-weight: 800; }
+.wallet-amount { margin: 16px 0 4px; font-size: 40px; font-weight: 800; }
+.wallet-order { font-size: 14px; color: var(--muted); }
+.wallet-order b { color: var(--ink); }
+.wallet-note { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.wallet-error { min-height: 20px; margin: 14px 0 4px; font-size: 13px; font-weight: 600; color: #b3261e; }
+.wallet-pay { display: block; width: 100%; padding: 15px 16px; border: 0; border-radius: 12px; background: var(--wallet); color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; text-decoration: none; }
+.wallet-pay:disabled { opacity: .6; cursor: wait; }
+.wallet-pay:focus-visible, .wallet-cancel:focus-visible { outline: 3px solid #c9a24b; outline-offset: 2px; }
+.wallet-link { margin-top: 18px; }
+.wallet-cancel { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.wallet-done h1, .wallet-problem h1 { margin-top: 8px; font-size: 22px; font-weight: 800; }
+.wallet-check { width: 64px; height: 64px; }
+.wallet-check circle { fill: #e4f5ea; stroke: #1f9d55; stroke-width: 2; }
+.wallet-check path { fill: none; stroke: #1f9d55; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.wallet-foot { margin: auto 16px 18px; padding-top: 22px; text-align: center; font-size: 12px; color: var(--muted); }
+[hidden] { display: none !important; }

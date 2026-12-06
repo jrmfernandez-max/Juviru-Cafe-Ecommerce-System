@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2212"/><stop offset="0.18" stop-color="#6b4126"/><stop offset="0.4" stop-color="#b58155"/><stop offset="0.62" stop-color="#ecd7b3"/><stop offset="1" stop-color="#f8eed9"/></linearGradient>
+<radialGradient id="beanG" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#3b2012"/></radialGradient>
+
+<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient>
+<linearGradient id="hl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="sh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2b1d14" stop-opacity="0.28"/><stop offset="1" stop-color="#2b1d14" stop-opacity="0"/></radialGradient>
+<clipPath id="in"><path d="M109.0 120 L291.0 120 L266.9 311 Q269.0 331 249.0 331 L151.0 331 Q131.0 331 133.1 311 Z"/></clipPath>
+</defs>
+<ellipse cx="200" cy="344" rx="104" ry="11" fill="url(#sh)"/>
+<path d="M102.0 118 L298.0 118 L274.0 318 Q276.0 338 256.0 338 L144.0 338 Q124.0 338 126.0 318 Z" fill="#fff" fill-opacity=".10"/>
+
+<g clip-path="url(#in)"><rect x="60" y="150" width="280" height="188" fill="url(#liq)"/><path d="M112 210 C 150 196 190 226 238 206 S 280 200 296 206" fill="none" stroke="#5a331c" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/><g transform="translate(160 174) rotate(-8)"><rect x="-25.0" y="-25.0" width="50" height="50" rx="10.0" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".75" stroke-width="2.2"/><path d="M-15.5 -15.5 L2.5 -15.5 L-15.5 2.5 Z" fill="#fff" fill-opacity=".55"/><rect x="6.2" y="7.5" width="11.0" height="11.0" rx="3" fill="#fff" fill-opacity=".22"/></g><g transform="translate(242 184) rotate(12)"><rect x="-23.0" y="-23.0" width="46" height="46" rx="9.2" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".75" stroke-width="2.2"/><path d="M-14.3 -14.3 L2.3 -14.3 L-14.3 2.3 Z" fill="#fff" fill-opacity=".55"/><rect x="5.8" y="6.9" width="10.1" height="10.1" rx="3" fill="#fff" fill-opacity=".22"/></g><g transform="translate(200 244) rotate(6)"><rect x="-24.0" y="-24.0" width="48" height="48" rx="9.6" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".75" stroke-width="2.2"/><path d="M-14.9 -14.9 L2.4 -14.9 L-14.9 2.4 Z" fill="#fff" fill-opacity=".55"/><rect x="6.0" y="7.2" width="10.6" height="10.6" rx="3" fill="#fff" fill-opacity=".22"/></g><ellipse cx="200" cy="150" rx="87.8" ry="7" fill="#fff" fill-opacity=".16"/></g>
+
+<path d="M102.0 118 L298.0 118 L274.0 318 Q276.0 338 256.0 338 L144.0 338 Q124.0 338 126.0 318 Z" fill="none" stroke="#8a7463" stroke-opacity=".55" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M102.0 118 L298.0 118 L274.0 318 Q276.0 338 256.0 338 L144.0 338 Q124.0 338 126.0 318 Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" transform="translate(0 1)"/>
+<ellipse cx="200" cy="118" rx="98.0" ry="8" fill="#fff" fill-opacity=".28" stroke="#8a7463" stroke-opacity=".45" stroke-width="2"/>
+<path d="M116.6 134 L127.6 134 L143.0 308 L134.0 308 Z" fill="url(#hl)"/><path d="M276.4 154 L282.4 154 L271.0 258 L266.0 258 Z" fill="url(#hl2)"/>
+<g transform="translate(108 336) rotate(70) scale(0.8)"><ellipse rx="15" ry="22" fill="url(#beanG)"/><path d="M-1 -20 C 8 -8 -8 8 1 20" fill="none" stroke="#1f120a" stroke-width="3" stroke-linecap="round"/><ellipse cx="-5" cy="-8" rx="3.5" ry="7" fill="#fff" fill-opacity=".18" transform="rotate(12)"/></g><g transform="translate(300 340) rotate(-30) scale(0.7)"><ellipse rx="15" ry="22" fill="url(#beanG)"/><path d="M-1 -20 C 8 -8 -8 8 1 20" fill="none" stroke="#1f120a" stroke-width="3" stroke-linecap="round"/><ellipse cx="-5" cy="-8" rx="3.5" ry="7" fill="#fff" fill-opacity=".18" transform="rotate(12)"/></g>
+</svg>

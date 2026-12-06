@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4B3832">
+  <title>Courier | Juviru Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="login.css?v=20261126g">
+  <link rel="stylesheet" href="staff-extras.css?v=20261126g">
+  <link rel="stylesheet" href="courier-page.css?v=20261126g">
+</head>
+<body class="courier-page">
+  <a class="skip-link" href="#list">Skip to deliveries</a>
+
+  <header class="c-header">
+    <a class="c-brand" href="courier.html" aria-label="Juviru Café courier">
+      <img class="c-logo" src="logo-mark.png" alt="" aria-hidden="true" draggable="false">
+      <span><b>JUVIRU CAFÉ</b><small>COURIER</small></span>
+    </a>
+    <div class="c-header-right">
+      <button class="c-me" id="meBtn" type="button" aria-label="Account menu">
+        <span class="c-me-avatar" id="meAvatar">C</span>
+        <span class="c-me-name" id="meName"></span>
+        <svg class="c-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <i class="c-me-alert" id="meAlert" title="Please complete your profile in Settings" hidden>!</i>
+      </button>
+    </div>
+  </header>
+
+  <main class="c-main">
+    <!-- DUTY: time in / time out. Only a courier who timed in can be given deliveries. -->
+    <section class="cp-duty" id="dutyCard" aria-label="Your duty">
+      <div class="cp-duty-text">
+        <p class="eyebrow">DELIVERY DESK</p>
+        <h1 id="hello">Hi there.</h1>
+        <p class="cp-duty-state" id="dutyState"><i></i><span>Loading…</span></p>
+      </div>
+      <button type="button" class="cp-duty-btn" id="dutyBtn" disabled>Time in</button>
+    </section>
+
+    <div class="cp-stats" aria-label="Your day">
+      <button type="button" class="cp-stat" data-stat="mine"><b id="statActive">0</b><span>On your list</span></button>
+      <button type="button" class="cp-stat" data-stat="today"><b id="statToday">0</b><span>Delivered today</span></button>
+      <button type="button" class="cp-stat" data-stat="all"><b id="statTotal">0</b><span>Delivered in total</span></button>
+    </div>
+
+    <div class="c-tabs" id="tabs" role="tablist" aria-label="Courier sections">
+      <button type="button" role="tab" id="tabBtn-mine" data-tab="mine" class="active" aria-selected="true" aria-controls="list">My Deliveries <i id="tabMine" hidden>0</i></button>
+      <button type="button" role="tab" id="tabBtn-history" data-tab="history" aria-selected="false" aria-controls="list" tabindex="-1">History</button>
+    </div>
+
+    <div class="c-tools" id="histTools" hidden>
+      <label class="cp-when-pick" for="histWhen">When</label>
+      <select id="histWhen"><option value="all">All time</option></select>
+    </div>
+
+    <!-- Settings is opened from the circle at the top right; it takes the whole page -->
+    <div class="c-settings-head" id="settingsHead" hidden>
+      <button type="button" id="settingsBack">← Back</button>
+      <h2 id="settingsTitle">Settings</h2>
+    </div>
+
+    <section class="c-list" id="list" role="tabpanel" aria-live="polite"></section>
+  </main>
+
+  <div class="admin-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="shared.js?v=20261126g"></script>
+  <script>boot({ require: "courier", scripts: ["courier.js"] });</script>
+</body>
+</html>
